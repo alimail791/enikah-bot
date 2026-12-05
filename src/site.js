@@ -64,11 +64,13 @@ function page(req, title, body, opts = {}) {
     : u.type === 'admin' ? `<a href="/admin">${t('Admin')}</a><a href="/account">${t('Account')}</a>${out}`
     : u.type === 'broker' ? `<a href="/broker">${t('Candidates')}</a><a href="/interests">${t('Interests')}</a><a href="/account">${t('Account')}</a>${out}`
     : `<a href="/home">${t('My profile')}</a>${u.pid ? `<a href="/matches/${u.pid}">${t('Matches')}</a><a href="/interests">${t('Interests')}</a>` : ''}<a href="/account">${t('Account')}</a>${out}`;
-  return `<!doctype html><html lang="${req.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(opts.fullTitle || title + ' · ENikah')}</title>
+  // Google Tag Manager on every page except the admin panel (keeps owner visits out of analytics).
+  const gtm = GTM_ID && !req.path.startsWith('/admin');
+  return `<!doctype html><html lang="${req.lang}"><head>${gtm ? `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');</script>` : ''}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(opts.fullTitle || title + ' · ENikah')}</title>
 <meta name="description" content="${esc(opts.desc || t('ENikah — verified Muslim matrimony for families. Free registration, first 3 months free.'))}">
 ${opts.head || '<meta name="robots" content="noindex">'}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b4d3c'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23f3dfa8' font-family='Georgia'%3EE%3C/text%3E%3C/svg%3E">
 ${req.lang === 'ta' ? '<link rel="preconnect" href="https://fonts.gstatic.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600&family=Noto+Serif+Tamil&display=swap" rel="stylesheet">' : ''}<style>${CSS}${SEO_CSS}</style></head>
-<body><header class="top"><a class="brand" href="${urlFor(req.lang, '/')}">ENikah</a><nav>${nav}${other}</nav></header><main>${m}${body}</main>
+<body>${gtm ? `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>` : ''}<header class="top"><a class="brand" href="${urlFor(req.lang, '/')}">ENikah</a><nav>${nav}${other}</nav></header><main>${m}${body}</main>
 <footer>${t('ENikah · Verified profiles only · Contacts shared only when both sides accept')}<br>${HELP() ? `${t('Help on WhatsApp')}: <a href="https://wa.me/${HELP()}">+${HELP().replace(/^91/, '91 ')}</a><br>` : ''}${seoFooter(req.lang)}<br><a href="${urlFor(req.lang, '/privacy')}">${t('Privacy')}</a> · <a href="${urlFor(req.lang, '/terms')}">${t('Terms')}</a></footer></body></html>`;
 }
 const helpLine = t => HELP() ? `<p class="note">${t('Need help? WhatsApp us')}: <a href="https://wa.me/${HELP()}?text=${encodeURIComponent('ENikah help')}">+${HELP()}</a></p>` : '';
@@ -143,6 +145,8 @@ const tries = new Map();
 const limited = (key, max = 10) => { const now = Date.now(), t = (tries.get(key) || []).filter(x => now - x < 15 * 60e3); t.push(now); tries.set(key, t); return t.length > max; };
 
 const PUB_SET = new Set(PUBLIC_PATHS);
+// Google Tag Manager container; GTM_ID on Railway overrides it, GTM_ID=off turns it off.
+const GTM_ID = /^GTM-[A-Z0-9]+$/.test(process.env.GTM_ID || '') ? process.env.GTM_ID : process.env.GTM_ID === 'off' ? '' : 'GTM-WSK77W2K';
 export function mount(app) {
   app.use(h(async (req, res, next) => {
     const ck = cookies(req);
