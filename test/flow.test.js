@@ -306,7 +306,10 @@ try {
   r = await bot.get('/sunni-muslim-matrimony');
   ok(r.status === 301 && r.loc === '/tamil-muslim-matrimony', 'old maslak page redirects');
   r = await bot.get('/sitemap.xml');
-  ok((r.body.match(/<loc>/g) || []).length === 14 && /\/ta\/marriage-broker/.test(r.body), 'sitemap lists English and Tamil pages');
+  ok((r.body.match(/<loc>/g) || []).length > 200 && /\/ta\/marriage-broker/.test(r.body) && /\/ta\/muslim-matrimony-chennai/.test(r.body), 'sitemap lists English and Tamil pages');
+  ok(/ENikah/.test((await bot.get('/llms.txt')).body), 'llms.txt for AI assistants');
+  r = await bot.get('/ta/guides/mahr-in-islam');
+  ok(r.status === 200 && /lang="ta"/.test(r.body) && /"Article"/.test(r.body), 'Tamil guide page with Article markup');
   ok(/Disallow: \/admin/.test((await bot.get('/robots.txt')).body), 'robots.txt blocks private pages');
   ok(/noindex/.test((await bot.get('/login')).body), 'login is noindex');
   ok((await bot.get('/og.png')).status === 200, 'share image');
