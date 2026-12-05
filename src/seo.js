@@ -239,6 +239,14 @@ const FOOT = [['/muslim-matrimony-locations', 'Cities', 'ஊர்கள்'], [
 const STAGE = [['/muslim-matrimony-above-30', 'Above 30', '30 வயதுக்கு மேல்'], ['/muslim-matrimony-above-40', 'Above 40', '40 வயதுக்கு மேல்'], ['/muslim-second-marriage', 'Second marriage', 'மறுமணம்']];
 export const browseBlock = lang => `<h2>${esc(lang === 'ta' ? 'தொழில், வயது வாரியாக' : 'By profession and life stage')}</h2><ul class="glinks">${PROFESSION_LINKS.map(x => [x.path, x[lang]]).concat(STAGE.map(([p, e, t]) => [p, lang === 'ta' ? t : e])).map(([p, l]) => `<li><a href="${urlFor(lang, p)}">${esc(l)}</a></li>`).join('')}</ul>`;
 export const seoFooter = lang => FOOT.map(([p, e, t]) => `<a href="${urlFor(lang, p)}">${esc(lang === 'ta' ? t : e)}</a>`).join(' · ');
+// Every Raise Academy / VasulBook family site, linked from every footer (UTM-tagged).
+const SITES = [
+  ['https://www.yneet.in', 'YNeet'], ['https://raiseacademy.in', 'Raise Academy'], ['https://testmandi.in', 'TestMandi'],
+  ['https://www.classcoach.in', 'ClassCoach'], ['https://vasulbook.com', 'VasulBook'], ['https://www.flystudies.com', 'FlyStudies'],
+  ['https://edeal.vasulbook.com', 'EDeal'], ['https://emart.vasulbook.com', 'EMart'], ['https://senda.vasulbook.com', 'Senda'],
+];
+export const sitesFooter = lang => `${lang === 'ta' ? 'எங்கள் இணையதளங்கள்' : 'Our websites'}: ` +
+  SITES.map(([u, n]) => `<a href="${u}/?utm_source=enikah&amp;utm_medium=referral&amp;utm_campaign=footer" target="_blank" rel="noopener">${n}</a>`).join(' · ');
 export const SEO_CSS = `.glinks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;padding:0;list-style:none}.glinks a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;font-weight:600}
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.why .box{margin:0}.faq summary{list-style:none;color:var(--ink);font-size:inherit;margin:0}.faq summary h3{display:inline;margin:0}.faq summary::-webkit-details-marker{display:none}.faq summary::before{content:"+ ";color:var(--gold);font-weight:700}.faq[open] summary::before{content:"− "}.faq p{margin:8px 0 0}
 .crumb{font-size:14px;color:var(--mut)}.crumb a{color:var(--mut)}main h3{margin-top:18px}main ul:not(.glinks) li{margin:4px 0}`;
