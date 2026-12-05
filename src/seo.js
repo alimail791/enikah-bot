@@ -5,10 +5,12 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { CFG, esc, rs } from './config.js';
+import { placePages, tnDistrictsBlock, PROFESSION_LINKS } from './seo-places.js';
+import { guidePages } from './seo-guides.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const OG = fs.readFileSync(path.join(DIR, 'og.png'));
-const UPDATED = '2026-11-28';
+const UPDATED = '2026-11-28'; // core pages
 
 // Public URL for a page in a language. p is the English path ("/", "/terms").
 export const urlFor = (lang, p) => lang === 'ta' ? (p === '/' ? '/ta' : '/ta' + p) : p;
@@ -84,7 +86,7 @@ const HOME = {
 // ---------- content pages ----------
 const PAGES = [
   {
-    path: '/tamil-muslim-matrimony',
+    path: '/tamil-muslim-matrimony', parent: '/muslim-matrimony-india', featured: true, kind: 'region',
     en: {
       short: 'Tamil Muslim matrimony',
       title: 'Tamil Muslim Matrimony: Verified Brides and Grooms in Tamil Nadu | ENikah',
@@ -121,7 +123,7 @@ const PAGES = [
     },
   },
   {
-    path: '/muslim-second-marriage',
+    path: '/muslim-second-marriage', featured: true,
     en: {
       short: 'Second marriage (divorced & widowed)',
       title: 'Muslim Second Marriage Matrimony for Divorced and Widowed | ENikah',
@@ -152,7 +154,7 @@ const PAGES = [
     },
   },
   {
-    path: '/marriage-broker',
+    path: '/marriage-broker', featured: true,
     en: {
       short: 'For marriage brokers',
       title: 'Online Platform for Muslim Marriage Brokers | ENikah',
@@ -183,7 +185,7 @@ const PAGES = [
     },
   },
   {
-    path: '/safe-verified-matrimony',
+    path: '/safe-verified-matrimony', featured: true,
     en: {
       short: 'How verification & privacy work',
       title: 'Safe Muslim Matrimony: How ENikah Verifies Profiles and Protects Privacy',
@@ -219,16 +221,27 @@ const PAGES = [
   },
 ];
 
-export const PUBLIC_PATHS = ['/', '/privacy', '/terms', ...PAGES.map(p => p.path)];
+// Every indexable page: hand-written core pages + generated location / guide pages.
+export const ALL_PAGES = [...PAGES, ...placePages(), ...guidePages()];
+const BY_PATH = new Map(ALL_PAGES.map(p => [p.path, p]));
+if (BY_PATH.size !== ALL_PAGES.length) throw new Error('seo: duplicate page path');
+export const PUBLIC_PATHS = ['/', '/privacy', '/terms', ...ALL_PAGES.map(p => p.path)];
 
 const UI = {
-  en: { reg: 'Register free', more: 'More from ENikah', faq: 'Questions', home: 'Home' },
-  ta: { reg: 'இலவசமாகப் பதிவு செய்', more: 'ENikah-வில் மேலும்', faq: 'கேள்விகள்', home: 'முகப்பு' },
+  en: { reg: 'Register free', more: 'More from ENikah', faq: 'Questions', home: 'Home', browse: 'Browse ENikah' },
+  ta: { reg: 'இலவசமாகப் பதிவு செய்', more: 'ENikah-வில் மேலும்', faq: 'கேள்விகள்', home: 'முகப்பு', browse: 'ENikah-வில் உலாவுங்கள்' },
 };
-const pageLinks = (lang, except) => `<ul class="glinks">${PAGES.filter(p => p.path !== except).map(p => `<li><a href="${urlFor(lang, p.path)}">${esc(p[lang].short)}</a></li>`).join('')}</ul>`;
+const FEATURED = ALL_PAGES.filter(p => p.featured);
+const pageLinks = (lang, except) => `<ul class="glinks">${FEATURED.filter(p => p.path !== except).map(p => `<li><a href="${urlFor(lang, p.path)}">${esc(p[lang].short)}</a></li>`).join('')}</ul>`;
+// Small link row for the site footer (helps crawlers reach every hub from every page).
+const FOOT = [['/muslim-matrimony-locations', 'Cities', 'ஊர்கள்'], ['/nikah-guides', 'Nikah guides', 'நிக்காஹ் வழிகாட்டிகள்'], ['/muslim-marriage-biodata-maker', 'Biodata maker', 'பயோடேட்டா கருவி'], ['/nri-muslim-matrimony', 'NRI', 'வெளிநாடு']];
+// Profession and life-stage pages, linked from home, the brides/grooms hubs and each other.
+const STAGE = [['/muslim-matrimony-above-30', 'Above 30', '30 வயதுக்கு மேல்'], ['/muslim-matrimony-above-40', 'Above 40', '40 வயதுக்கு மேல்'], ['/muslim-second-marriage', 'Second marriage', 'மறுமணம்']];
+export const browseBlock = lang => `<h2>${esc(lang === 'ta' ? 'தொழில், வயது வாரியாக' : 'By profession and life stage')}</h2><ul class="glinks">${PROFESSION_LINKS.map(x => [x.path, x[lang]]).concat(STAGE.map(([p, e, t]) => [p, lang === 'ta' ? t : e])).map(([p, l]) => `<li><a href="${urlFor(lang, p)}">${esc(l)}</a></li>`).join('')}</ul>`;
+export const seoFooter = lang => FOOT.map(([p, e, t]) => `<a href="${urlFor(lang, p)}">${esc(lang === 'ta' ? t : e)}</a>`).join(' · ');
 export const SEO_CSS = `.glinks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;padding:0;list-style:none}.glinks a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;font-weight:600}
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.why .box{margin:0}.faq summary{list-style:none;color:var(--ink);font-size:inherit;margin:0}.faq summary h3{display:inline;margin:0}.faq summary::-webkit-details-marker{display:none}.faq summary::before{content:"+ ";color:var(--gold);font-weight:700}.faq[open] summary::before{content:"− "}.faq p{margin:8px 0 0}
-.crumb{font-size:14px;color:var(--mut)}.crumb a{color:var(--mut)}`;
+.crumb{font-size:14px;color:var(--mut)}.crumb a{color:var(--mut)}main h3{margin-top:18px}main ul:not(.glinks) li{margin:4px 0}`;
 
 // Home: title, description, JSON-LD and the extra sections under pricing.
 export function home(req) {
@@ -245,33 +258,78 @@ export function home(req) {
     faqLd(req.lang, faq),
   ];
   const extra = `<h2>${esc(L.whyH)}</h2><div class="why">${L.why.map(([h, p]) => `<div class="box"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div>
-    <h2>${esc(L.forH)}</h2>${pageLinks(req.lang)}
+    <h2>${esc(L.forH)}</h2>${pageLinks(req.lang)}${browseBlock(req.lang)}
     ${faqHtml(L.faqH, faq)}
     <div class="acts"><a class="btn gold" href="/register">${esc(UI[req.lang].reg)}</a></div>`;
   return { title: L.title, desc: L.desc, head: headTags(req, { path: '/', title: L.title, desc: L.desc, jsonld }), extra };
 }
 
+// Breadcrumb chain (ancestors first) for a page.
+function ancestors(pg) {
+  const out = [], seen = new Set([pg.path]);
+  for (let c = BY_PATH.get(pg.parent); c && !seen.has(c.path); c = BY_PATH.get(c.parent)) { seen.add(c.path); out.unshift(c); }
+  return out;
+}
+const LD_TYPE = { guide: 'Article', tool: 'WebApplication' };
+
 // A content page. Returns null if the path is not one.
 export function contentPage(req, p) {
-  const pg = PAGES.find(x => x.path === p); if (!pg) return null;
-  const L = pg[req.lang], v = n(), ui = UI[req.lang], base = CFG.base;
-  const title = fill(L.title, v), desc = fill(L.desc, v);
+  const pg = BY_PATH.get(p); if (!pg) return null;
+  const lang = req.lang, L = pg[lang], v = n(), ui = UI[lang], base = CFG.base;
+  const title = fill(L.title, v), desc = fill(L.desc, v), updated = pg.updated || UPDATED;
   const faq = L.faq.map(([q, a]) => [fill(q, v), fill(a, v)]);
-  const jsonld = [
-    { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url: base + urlFor(req.lang, p), inLanguage: req.lang, dateModified: UPDATED },
-    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'ENikah', item: base + urlFor(req.lang, '/') },
-      { '@type': 'ListItem', position: 2, name: L.short, item: base + urlFor(req.lang, p) }] },
-    faqLd(req.lang, faq),
-  ];
-  const body = `<p class="crumb"><a href="${urlFor(req.lang, '/')}">ENikah</a> › ${esc(L.short)}</p>
-    <h1>${esc(L.h1)}</h1><p>${esc(fill(L.lede, v))}</p>
-    <div class="acts"><a class="btn gold" href="/register">${esc(ui.reg)}</a></div>
-    ${L.body.map(([h, t]) => `<h2>${esc(h)}</h2><p>${esc(fill(t, v))}</p>`).join('')}
-    ${faqHtml(ui.faq, faq)}
-    <div class="acts"><a class="btn gold" href="/register">${esc(ui.reg)}</a></div>
-    <h2>${esc(ui.more)}</h2>${pageLinks(req.lang, p)}`;
+  const chain = [...ancestors(pg), pg];
+  const crumbLd = [{ name: 'ENikah', path: '/' }, ...chain.map(c => ({ name: c[lang].short, path: c.path }))];
+  const self = base + urlFor(lang, p);
+  const main = { '@context': 'https://schema.org', '@type': LD_TYPE[pg.kind] || 'WebPage', name: title, description: desc, url: self, inLanguage: lang, dateModified: updated };
+  if (pg.kind === 'guide') Object.assign(main, { headline: L.h1, datePublished: updated, author: { '@type': 'Organization', name: 'ENikah' }, publisher: { '@type': 'Organization', name: 'ENikah', logo: { '@type': 'ImageObject', url: base + '/og.png' } }, image: base + '/og.png', mainEntityOfPage: self });
+  if (pg.kind === 'tool') Object.assign(main, { applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' } });
+  const jsonld = [main,
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbLd.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: base + urlFor(lang, c.path) })) },
+    ...(faq.length ? [faqLd(lang, faq)] : [])];
+  const sec = s => Array.isArray(s) ? `<h2>${esc(fill(s[0], v))}</h2><p>${esc(fill(s[1], v))}</p>` : `${s.h ? `<h2>${esc(s.h)}</h2>` : ''}${fill(s.html, v)}`;
+  const reg = `<div class="acts"><a class="btn gold" href="/register">${esc(ui.reg)}</a></div>`;
+  const body = `<p class="crumb"><a href="${urlFor(lang, '/')}">ENikah</a>${chain.map((c, i) => ` › ${i === chain.length - 1 ? esc(c[lang].short) : `<a href="${urlFor(lang, c.path)}">${esc(c[lang].short)}</a>`}`).join('')}</p>
+    <h1>${esc(L.h1)}</h1><p class="lede">${esc(fill(L.lede, v))}</p>
+    ${pg.kind === 'tool' ? '' : reg}
+    ${L.body.map(sec).join('')}
+    ${p === '/tamil-muslim-matrimony' ? tnDistrictsBlock(lang) : ''}
+    ${['side-hub', 'profession'].includes(pg.kind) || ['/muslim-second-marriage', '/muslim-matrimony-above-30', '/muslim-matrimony-above-40', '/muslim-matrimony-for-parents'].includes(p) ? browseBlock(lang) : ''}
+    ${faq.length ? faqHtml(ui.faq, faq) : ''}
+    ${reg}
+    <h2>${esc(ui.more)}</h2>${pageLinks(lang, p)}`;
   return { title, desc, body, head: headTags(req, { path: p, title, desc, jsonld }) };
+}
+
+// llms.txt: a plain summary for AI assistants and answer engines (llmstxt.org format).
+function llmsTxt() {
+  const b = CFG.base, v = n();
+  const line = p => `- [${fill(p.en.title, v).replace(/ \| ENikah$/, '')}](${b}${p.path}): ${fill(p.en.desc, v)}`;
+  const pick = k => ALL_PAGES.filter(p => (Array.isArray(k) ? k : [k]).includes(p.kind || 'core'));
+  return `# ENikah
+
+> ENikah (${b}) is a verified Muslim matrimony website for families, made in Tamil Nadu, India, and available in English and Tamil. Registration is free and the first 3 months are free; after that a plan is ${v.person} per 30 days for brides and grooms and ${v.broker} per 30 days for marriage brokers (up to ${v.cap} candidates).
+
+Key facts:
+- Every bride, groom and broker uploads an ID and a photo, checked by hand by the ENikah admin before the profile is shown. The ID document is deleted after checking.
+- Profile cards show age, city, education, profession and marital status. Name, phone number and photo are shared only when both sides accept an interest.
+- Matching is two-way on age (each side must fit the other's preferred age range), with the same city first. Up to ${v.monthly} verified matches per plan month.
+- Only profiles with an active plan are shown; unrenewed profiles are hidden. Plans do not renew automatically.
+- Brides can register from 18 and grooms from 21. Parents and relatives can register on a person's behalf with their consent.
+- Payments by UPI or Razorpay. Help on WhatsApp is linked on every page.
+
+## Main pages
+${[...PAGES, ...pick(['answer', 'hub', 'tool'])].map(line).join('\n')}
+
+## Nikah guides
+${pick('guide').map(line).join('\n')}
+
+## Locations
+${pick(['region', 'city']).filter(p => !PAGES.includes(p)).map(p => `- [${p.en.short}](${b}${p.path})`).join('\n')}
+
+## Tamil
+Every page above also exists in Tamil under ${b}/ta/ (for example ${b}/ta/tamil-muslim-matrimony).
+`;
 }
 
 // IndexNow: tell Bing, Yandex and others about every public page when a new version starts.
@@ -295,11 +353,12 @@ export function mountSeo(app) {
     `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /home\nDisallow: /account\nDisallow: /broker\nDisallow: /dashboard\nDisallow: /matches/\nDisallow: /interests\nDisallow: /photo/\nDisallow: /profile/\nDisallow: /reset/\nDisallow: /lang/\nDisallow: /dev/\n\nSitemap: ${CFG.base}/sitemap.xml\n`));
   app.get('/sitemap.xml', (req, res) => {
     const b = CFG.base;
-    const urls = PUBLIC_PATHS.flatMap(p => ['en', 'ta'].map(l => `  <url>\n    <loc>${b}${urlFor(l, p)}</loc>\n    <lastmod>${UPDATED}</lastmod>\n    <priority>${p === '/' ? '1.0' : ['/privacy', '/terms'].includes(p) ? '0.3' : '0.8'}</priority>\n`
+    const urls = PUBLIC_PATHS.flatMap(p => ['en', 'ta'].map(l => `  <url>\n    <loc>${b}${urlFor(l, p)}</loc>\n    <lastmod>${BY_PATH.get(p)?.updated || UPDATED}</lastmod>\n    <priority>${p === '/' ? '1.0' : ['/privacy', '/terms'].includes(p) ? '0.3' : '0.8'}</priority>\n`
       + ['en', 'ta'].map(x => `    <xhtml:link rel="alternate" hreflang="${x}" href="${b}${urlFor(x, p)}"/>\n`).join('')
       + `    <xhtml:link rel="alternate" hreflang="x-default" href="${b}${p}"/>\n  </url>`)).join('\n');
     res.type('application/xml').set('Cache-Control', 'public, max-age=3600')
       .send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`);
   });
+  app.get(['/llms.txt', '/llms-full.txt'], (req, res) => res.type('text/plain; charset=utf-8').set('Cache-Control', 'public, max-age=3600').send(llmsTxt()));
   app.get('/og.png', (req, res) => res.type('image/png').set('Cache-Control', 'public, max-age=604800').send(OG));
 }

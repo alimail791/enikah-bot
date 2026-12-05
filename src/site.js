@@ -10,7 +10,7 @@ import { makeT, LANGS } from './i18n.js';
 import QRCode from 'qrcode';
 import * as track from './track.js';
 import { incomplete, recentlyVerified, message as fuMessage, waLink } from './followup.js';
-import { home as seoHome, contentPage, headTags, mountSeo, urlFor, enPath, PUBLIC_PATHS, SEO_CSS } from './seo.js';
+import { home as seoHome, contentPage, headTags, mountSeo, urlFor, enPath, PUBLIC_PATHS, SEO_CSS, seoFooter } from './seo.js';
 
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 6 * 1024 * 1024 },
   fileFilter: (req, f, cb) => cb(null, /^(image\/(jpeg|png|webp|heic|heif)|application\/pdf)$/.test(f.mimetype)) });
@@ -69,7 +69,7 @@ function page(req, title, body, opts = {}) {
 ${opts.head || '<meta name="robots" content="noindex">'}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b4d3c'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23f3dfa8' font-family='Georgia'%3EE%3C/text%3E%3C/svg%3E">
 ${req.lang === 'ta' ? '<link rel="preconnect" href="https://fonts.gstatic.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600&family=Noto+Serif+Tamil&display=swap" rel="stylesheet">' : ''}<style>${CSS}${SEO_CSS}</style></head>
 <body><header class="top"><a class="brand" href="${urlFor(req.lang, '/')}">ENikah</a><nav>${nav}${other}</nav></header><main>${m}${body}</main>
-<footer>${t('ENikah · Verified profiles only · Contacts shared only when both sides accept')}<br>${HELP() ? `${t('Help on WhatsApp')}: <a href="https://wa.me/${HELP()}">+${HELP().replace(/^91/, '91 ')}</a><br>` : ''}<a href="${urlFor(req.lang, '/privacy')}">${t('Privacy')}</a> · <a href="${urlFor(req.lang, '/terms')}">${t('Terms')}</a></footer></body></html>`;
+<footer>${t('ENikah · Verified profiles only · Contacts shared only when both sides accept')}<br>${HELP() ? `${t('Help on WhatsApp')}: <a href="https://wa.me/${HELP()}">+${HELP().replace(/^91/, '91 ')}</a><br>` : ''}${seoFooter(req.lang)}<br><a href="${urlFor(req.lang, '/privacy')}">${t('Privacy')}</a> · <a href="${urlFor(req.lang, '/terms')}">${t('Terms')}</a></footer></body></html>`;
 }
 const helpLine = t => HELP() ? `<p class="note">${t('Need help? WhatsApp us')}: <a href="https://wa.me/${HELP()}?text=${encodeURIComponent('ENikah help')}">+${HELP()}</a></p>` : '';
 // QR + share buttons for a registration link tagged with a source.
@@ -142,11 +142,12 @@ const safeNext = n => { n = String(n || ''); return n.startsWith('/') && !n.star
 const tries = new Map();
 const limited = (key, max = 10) => { const now = Date.now(), t = (tries.get(key) || []).filter(x => now - x < 15 * 60e3); t.push(now); tries.set(key, t); return t.length > max; };
 
+const PUB_SET = new Set(PUBLIC_PATHS);
 export function mount(app) {
   app.use(h(async (req, res, next) => {
     const ck = cookies(req);
     // Public pages have one URL per language (/… English, /ta/… Tamil) so search engines can index both.
-    const pub = PUBLIC_PATHS.includes(enPath(req.path));
+    const pub = PUB_SET.has(enPath(req.path));
     if (pub && /^\/ta(\/|$)/.test(req.path)) req.lang = 'ta';
     else if (pub) {
       // Someone who chose Tamil, or whose phone is set to Tamil, is sent to the Tamil URL (crawlers keep the English one).
