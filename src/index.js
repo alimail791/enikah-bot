@@ -1,5 +1,6 @@
 import express from 'express';
 import { migrate } from './db.js';
+import { enikahCrm } from './crm.js';
 import { mount } from './site.js';
 import { pingIndexNow } from './seo.js';
 import { onPaid, runReminders } from './core.js';
@@ -48,6 +49,7 @@ app.use((err, req, res, next) => {
 await migrate();
 const port = Number(E.PORT || 3000);
 app.listen(port, () => { console.log(`ENikah site on :${port}`); if (E.DEV_MODE !== '1') setTimeout(pingIndexNow, 15000); });
+try { enikahCrm.start(); } catch (e) { console.error('CRM sync start failed:', e.message); }
 // Check WhatsApp at start so the logs show which number ENikah will send from.
 waReady().then(ok => console.log(ok ? '[wa] ready' : '[wa] not sending'));
 setInterval(() => runReminders().catch(e => console.error('[cron]', e)), 60 * 60 * 1000);
