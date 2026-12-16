@@ -82,6 +82,8 @@ create table if not exists partners(
 -- Rows already put in a downloaded admin report, so the next download has only new ones.
 create table if not exists exported(
   report text, kind text, ref text, at timestamptz default now(), primary key(report, kind, ref));
+-- Members are now keyed by mobile ('u'); carry over members already downloaded under their profile id.
+insert into exported(report,kind,ref,at) select e.report, 'u', p.owner, e.at from exported e join profiles p on e.kind='p' and p.id::text=e.ref and p.owner is not null on conflict do nothing;
 
 create table if not exists reports(
   id serial primary key, phone text, pid int, reason text, created timestamptz default now());
