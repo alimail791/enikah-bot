@@ -79,6 +79,10 @@ create table if not exists settings(key text primary key, value text);
 create table if not exists partners(
   id serial primary key, slug text unique, token text unique, name text, kind text, city text, phone text, created timestamptz default now());
 
+-- Rows already put in a downloaded admin report, so the next download has only new ones.
+create table if not exists exported(
+  report text, kind text, ref text, at timestamptz default now(), primary key(report, kind, ref));
+
 create table if not exists reports(
   id serial primary key, phone text, pid int, reason text, created timestamptz default now());
 `;

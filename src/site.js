@@ -577,6 +577,8 @@ export function mount(app) {
 
       <h2 id="followup">${t('Follow up ({n})', { n: fu.length })}</h2>
       <p class="note">${t('People who registered but did not finish. They get reminder emails automatically; tap WhatsApp to send a ready message from your phone.')}</p>
+      <div class="acts"><a class="btn" href="/admin/unverified-report">${t('Download report: no ID / photo yet')}</a></div>
+      <p class="note">${t('Each download has only people not in an earlier download.')}</p>
       ${fu.length ? `<table class="stack"><thead><tr><th>${t('Mobile')}</th><th>${t('Status')}</th><th>${t('Source')}</th><th></th></tr></thead><tbody>${fu.map(x => `<tr><td><b>+${esc(x.phone)}</b>${x.code && x.code !== 'broker' ? ' · ' + esc(x.code) : ''}<br><span class="note">${esc(x.email || '')}</span></td><td>${stageT[x.stage]}<br><span class="note">${ago(x.created)}</span></td><td>${esc(x.source || '')}</td>
         <td><div class="acts"><a class="btn" href="${esc(waLink(x.phone, fuMessage(x.stage, { lang: x.lang, code: x.code || '' })))}" target="_blank" rel="noopener">WhatsApp</a><a class="btn alt" href="tel:+${esc(x.phone)}">${t('Call')}</a></div></td></tr>`).join('')}</tbody></table>` : `<p class="note">${t('Everyone has finished registering.')}</p>`}
       ${ver.length ? `<h3 style="margin-top:18px">${t('Newly verified — send a welcome message')}</h3><table class="stack"><tbody>${ver.map(v => `<tr><td><b>${esc(v.code)}</b> ${esc(v.name)}</td><td>+${esc(v.phone)}</td><td><div class="acts"><a class="btn" href="${esc(waLink(v.phone, fuMessage('verified', { lang: v.lang, code: v.code })))}" target="_blank" rel="noopener">WhatsApp</a><form method="post" action="/admin/wa-done"><input type="hidden" name="phone" value="${esc(v.phone)}"><input type="hidden" name="step" value="wa-verified-${v.id}"><button class="alt">${t('Done')}</button></form></div></td></tr>`).join('')}</tbody></table>` : ''}
@@ -611,6 +613,27 @@ export function mount(app) {
     go(res, `/admin?find=ENK${+req.body.id}`, p ? `ENK${p.id} ${on ? 'blocked — hidden from everyone' : 'unblocked'}.` : 'Not found.');
   }));
   app.post('/admin/upi', need('admin'), h(async (req, res) => go(res, '/admin#upi', await C.decideUpi(+req.body.id, req.body.ok === '1'))));
+  // CSV of members, broker candidates and brokers who have not uploaded ID / photo. Each person is in one download only:
+  // the insert into "exported" claims the rows, so a second download (or a double click) never repeats them.
+  app.get('/admin/unverified-report', need('admin'), h(async (req, res) => {
+    const rows = await all(`with cand as (
+        select 'p' kind, p.id::text ref, 'ENK'||p.id code, p.name, case when p.broker is not null then 'Broker candidate' else 'Member' end who,
+          p.g, p.age, p.city, coalesce(p.owner,p.broker) phone, u.email, u.source, u.lang, p.created
+          from profiles p join users u on u.phone=coalesce(p.owner,p.broker) where p.status='unverified'
+        union all
+        select 'b', u.phone, '', u.name, 'Broker', null, null, u.city, u.phone, u.email, u.source, u.lang, u.created
+          from users u where u.type='broker' and u.status='unverified'),
+      ins as (insert into exported(report,kind,ref) select 'unverified', kind, ref from cand on conflict do nothing returning kind, ref)
+      select cand.* from cand join ins using (kind, ref) order by cand.created`);
+    if (!rows.length) return go(res, '/admin#followup', 'No new report available.');
+    const cell = v => { let s = v == null ? '' : String(v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+    const head = ['No.', 'Profile', 'Name', 'Who', 'Bride / Groom', 'Age', 'City', 'Mobile', 'Email', 'Registered on', 'Days waiting', 'Source', 'WhatsApp message link'];
+    const lines = rows.map((r, i) => [i + 1, r.code || '-', r.name, r.who, r.g ? (r.g === 'F' ? 'Bride' : 'Groom') : '', r.age, r.city, String(r.phone).replace(/^91(\d{5})(\d{5})$/, '$1 $2'), r.email, D(r.created),
+      Math.floor((Date.now() - new Date(r.created)) / 864e5), r.source, waLink(r.phone, fuMessage('docs', { lang: r.lang, code: r.code || '' }))].map(cell).join(','));
+    const stamp = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 16).replace('T', '-').replace(':', '');
+    res.set({ 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="enikah-no-id-photo-${stamp}.csv"`, 'Cache-Control': 'no-store' });
+    res.send('﻿' + [head.join(','), ...lines].join('\r\n') + '\r\n');   // BOM so Excel shows Tamil names correctly
+  }));
   app.post('/admin/wa-done', need('admin'), h(async (req, res) => { await q('insert into followups(phone,step) values($1,$2) on conflict do nothing', [String(req.body.phone), String(req.body.step).slice(0, 40)]); go(res, '/admin#followup'); }));
 
   // Registration QR: public SVG (so it can be printed or shared) and a printable admin poster.

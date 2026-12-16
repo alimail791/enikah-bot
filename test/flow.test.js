@@ -17,7 +17,7 @@ class Browser {
     for (const sc of r.headers.getSetCookie()) { const [kv] = sc.split(';'); const i = kv.indexOf('='); this.jar[kv.slice(0, i)] = kv.slice(i + 1); }
     const loc = r.headers.get('location');
     const msg = loc && new URL(loc.split('#')[0], B).searchParams.get('msg');
-    return { status: r.status, loc: loc && loc.split('?')[0], full: loc, msg, body: await r.text() };
+    return { status: r.status, headers: r.headers.get('content-disposition') || '', loc: loc && loc.split('?')[0], full: loc, msg, body: await r.text() };
   }
   get(p) { return this.req(p); }
   post(p, data) { return this.req(p, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() }); }
@@ -314,6 +314,18 @@ try {
   ok(/noindex/.test((await bot.get('/login')).body), 'login is noindex');
   ok((await bot.get('/og.png')).status === 200, 'share image');
   ok(/Verified Muslim matrimony for families/.test((await new Browser().get('/')).body), 'English stays the default otherwise');
+
+  console.log('No-ID/photo report download');
+  const late = await member('9555555551', P('Zainab', 'F', 24, 'Madurai', '', 'Never married', 'B.A', 'Tailor', 24, 32, 'any'));
+  r = await admin.get('/admin/unverified-report');
+  ok(r.status === 200 && /attachment; filename="enikah-no-id-photo-/.test(r.headers) && r.body.startsWith('No.,Profile,Name') && r.body.includes(`ENK${late.pid},Zainab,Member,Bride,24,Madurai,95555 55551`), 'admin downloads CSV of people without ID / photo');
+  ok(!/Ayesha/.test(r.body), 'verified members are not in the report');
+  r = await admin.get('/admin/unverified-report');
+  ok(r.status === 303 && r.msg === 'No new report available.', 'second download with nothing new says no new report');
+  const late2 = await member('9555555552', P('Farhan', 'M', 29, 'Trichy', '', 'Never married', 'B.E', 'Engineer', 20, 28, 'any'));
+  r = await admin.get('/admin/unverified-report');
+  ok(r.body.includes(`ENK${late2.pid},Farhan`) && !r.body.includes('Zainab'), 'next download has only the new person');
+  ok((await late.get('/admin/unverified-report')).status === 303 && !/Zainab/.test((await late.get('/admin/unverified-report')).body), 'members cannot download the report');
 
   console.log('\nAll tests passed');
 } finally { srv.kill(); await db.end(); }
