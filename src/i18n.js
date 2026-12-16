@@ -174,7 +174,7 @@ const TA = {
   'Follow up ({n})': 'தொடர் நடவடிக்கை ({n})',
   'People who registered but did not finish. They get reminder emails automatically; tap WhatsApp to send a ready message from your phone.': 'பதிவு செய்து முடிக்காதவர்கள். அவர்களுக்குத் தானாக நினைவூட்டல் மின்னஞ்சல்கள் போகும்; உங்கள் மொபைலிலிருந்து தயாரான செய்தியை அனுப்ப WhatsApp-ஐத் தட்டுங்கள்.',
   'Source': 'எங்கிருந்து', 'Call': 'அழை', 'Everyone has finished registering.': 'அனைவரும் பதிவை முடித்துவிட்டனர்.',
-  'Download report: no ID / photo yet': 'அறிக்கை பதிவிறக்கு: அடையாள ஆவணம் / புகைப்படம் இன்னும் இல்லை',
+  'Download report: not verified, no ID / photo': 'அறிக்கை பதிவிறக்கு: சரிபார்க்கப்படாதவர்கள், அடையாள ஆவணம் / புகைப்படம் இல்லை',
   'Each download has only people not in an earlier download.': 'ஒவ்வொரு பதிவிறக்கத்திலும் முன்பு பதிவிறக்கப்படாதவர்கள் மட்டுமே இருப்பார்கள்.',
   'No new report available.': 'புதிய அறிக்கை எதுவும் இல்லை.',
   'Newly verified — send a welcome message': 'புதிதாகச் சரிபார்க்கப்பட்டவர்கள் — வரவேற்புச் செய்தி அனுப்புங்கள்', 'Done': 'முடிந்தது',

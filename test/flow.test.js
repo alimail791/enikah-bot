@@ -315,16 +315,21 @@ try {
   ok((await bot.get('/og.png')).status === 200, 'share image');
   ok(/Verified Muslim matrimony for families/.test((await new Browser().get('/')).body), 'English stays the default otherwise');
 
-  console.log('No-ID/photo report download');
+  console.log('Not-verified report download');
   const late = await member('9555555551', P('Zainab', 'F', 24, 'Madurai', '', 'Never married', 'B.A', 'Tailor', 24, 32, 'any'));
+  const noProf = new Browser(); await signup(noProf, '9555555553');                       // registered, no profile yet
+  await new Browser().post('/register', { phone: '9555555554', password: 'secret12', email: 'u9555555554@test.in', kind: 'person' });  // email not verified
   r = await admin.get('/admin/unverified-report');
-  ok(r.status === 200 && /attachment; filename="enikah-no-id-photo-/.test(r.headers) && r.body.startsWith('No.,Profile,Name') && r.body.includes(`ENK${late.pid},Zainab,Member,Bride,24,Madurai,95555 55551`), 'admin downloads CSV of people without ID / photo');
-  ok(!/Ayesha/.test(r.body), 'verified members are not in the report');
+  ok(r.status === 200 && /attachment; filename="enikah-not-verified-/.test(r.headers) && r.body.startsWith('No.,Status,Profile,Name'), 'admin downloads CSV of people not verified');
+  ok(r.body.includes(`No ID / photo yet,ENK${late.pid},Zainab,Member,Bride,24,Madurai,95555 55551`), 'member without ID / photo is listed');
+  ok(/No profile yet,,.*95555 55553/.test(r.body) && /Email not verified,,.*95555 55554/.test(r.body), 'people who stopped before the profile are listed too');
+  ok(!/Ayesha/.test(r.body) && !/wa\.me/.test(r.body), 'no verified members and no WhatsApp links');
   r = await admin.get('/admin/unverified-report');
   ok(r.status === 303 && r.msg === 'No new report available.', 'second download with nothing new says no new report');
+  await noProf.post('/profile/new', P('Salma', 'F', 25, 'Vellore', '', 'Never married', 'B.Com', 'Clerk', 25, 33, 'any'));
   const late2 = await member('9555555552', P('Farhan', 'M', 29, 'Trichy', '', 'Never married', 'B.E', 'Engineer', 20, 28, 'any'));
   r = await admin.get('/admin/unverified-report');
-  ok(r.body.includes(`ENK${late2.pid},Farhan`) && !r.body.includes('Zainab'), 'next download has only the new person');
+  ok(r.body.includes(`ENK${late2.pid},Farhan`) && !/Zainab|Salma|95555 55553/.test(r.body), 'next download has only the new person, not someone who moved a step on');
   ok((await late.get('/admin/unverified-report')).status === 303 && !/Zainab/.test((await late.get('/admin/unverified-report')).body), 'members cannot download the report');
 
   console.log('\nAll tests passed');
