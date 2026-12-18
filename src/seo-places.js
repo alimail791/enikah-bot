@@ -125,7 +125,7 @@ function cityPage(c) {
   const en = {
     short: c.en,
     title: `Muslim Matrimony ${c.en}: Verified Brides & Grooms | ENikah`,
-    desc: `Muslim matrimony in ${c.en}${nearE.length ? ` and nearby ${list(nearE, 'en')}` : ''}. ID-verified brides and grooms, ${c.en} matches shown first, contacts shared only when both families accept. First 3 months free.`,
+    desc: `Muslim matrimony in ${c.en}${nearE.length ? ` and nearby ${list(nearE, 'en')}` : ''}. ID-verified brides and grooms, ${c.en} matches shown first, contacts shared only when both families accept. First month free.`,
     h1: `Muslim matrimony in ${c.en}`,
     lede: abroad
       ? `Working or living in ${c.en}? Many Indian Muslim families there look for a match from the same city or from their home town in India. ENikah lets you do both, and every profile is verified.`
@@ -137,7 +137,7 @@ function cityPage(c) {
       abroad ? ['Video call with the wali present', `Contacts are shared only when both sides accept. For families in different countries, a video call with parents or the wali present is a good first step before anyone travels.`]
         : [`Privacy for ${c.en} families`, `Other members see age, city, education, profession and marital status. Name, phone number and photo are shared only when both sides accept an interest.`],
       [`How to register from ${c.en}`, `Register with your mobile number (yours or a family member's). Add age, city, education, profession and the partner age you want, then upload an ID and a photo. Once approved, you receive up to {monthly} matches a month.`],
-      ['Price', `Registration and the first 3 months are free. After that it is {person} per 30 days for brides and grooms, and {broker} per 30 days for marriage brokers with up to {cap} candidates.`],
+      ['Price', `Registration and the first month is free. After that it is {person} per 30 days for brides and grooms, and {broker} per 30 days for marriage brokers with up to {cap} candidates.`],
       nearbyBlock('en'),
     ],
     faq: [
@@ -150,7 +150,7 @@ function cityPage(c) {
   const ta = {
     short: c.ta,
     title: `${c.ta} முஸ்லிம் மேட்ரிமோனி: சரிபார்க்கப்பட்ட மணமகள், மணமகன் | ENikah`,
-    desc: `${c.ta} பகுதி முஸ்லிம் குடும்பங்களுக்கான மேட்ரிமோனி. அடையாளம் சரிபார்க்கப்பட்ட மணமகள், மணமகன்; ${c.ta} வரன்கள் முதலில்; இரு குடும்பமும் ஏற்ற பின்பே தொடர்பு விவரங்கள். முதல் 3 மாதங்கள் இலவசம்.`,
+    desc: `${c.ta} பகுதி முஸ்லிம் குடும்பங்களுக்கான மேட்ரிமோனி. அடையாளம் சரிபார்க்கப்பட்ட மணமகள், மணமகன்; ${c.ta} வரன்கள் முதலில்; இரு குடும்பமும் ஏற்ற பின்பே தொடர்பு விவரங்கள். முதல் மாதம் இலவசம்.`,
     h1: `${c.ta} முஸ்லிம் மேட்ரிமோனி`,
     lede: abroad
       ? `${c.ta} நகரில் வேலை செய்கிறீர்களா, வசிக்கிறீர்களா? அங்குள்ள பல இந்திய முஸ்லிம் குடும்பங்கள் அதே நகரிலோ சொந்த ஊரிலோ வரன் தேடுகிறார்கள். ENikah-வில் இரண்டும் முடியும்; ஒவ்வொரு சுயவிவரமும் சரிபார்க்கப்படுகிறது.`
@@ -162,7 +162,7 @@ function cityPage(c) {
       abroad ? ['வலீ உடனிருக்கும் வீடியோ அழைப்பு', 'இரு தரப்பும் ஏற்ற பின்பே தொடர்பு விவரங்கள் பகிரப்படும். வெவ்வேறு நாடுகளில் உள்ள குடும்பங்களுக்கு, பயணத்துக்கு முன் பெற்றோர் அல்லது வலீ உடனிருக்கும் வீடியோ அழைப்பு நல்ல முதல் படி.']
         : ['குடும்பத் தனியுரிமை', 'மற்ற உறுப்பினர்கள் வயது, ஊர், கல்வி, தொழில், திருமண நிலை ஆகியவற்றை மட்டுமே காண்பார்கள். பெயர், தொலைபேசி எண், புகைப்படம் இரு தரப்பும் விருப்பத்தை ஏற்ற பின்பே பகிரப்படும்.'],
       [`${c.ta} பகுதியிலிருந்து பதிவு செய்வது எப்படி`, 'உங்கள் அல்லது குடும்பத்தினரின் கைபேசி எண்ணுடன் பதிவு செய்யுங்கள். வயது, ஊர், கல்வி, தொழில், விரும்பும் துணையின் வயது ஆகியவற்றைச் சேர்த்து, அடையாள ஆவணமும் புகைப்படமும் பதிவேற்றுங்கள். அங்கீகரிக்கப்பட்டதும் மாதம் {monthly} வரை வரன்கள் கிடைக்கும்.'],
-      ['கட்டணம்', 'பதிவும் முதல் 3 மாதங்களும் இலவசம். அதன் பின் மணமகள், மணமகனுக்கு 30 நாட்களுக்கு {person}; திருமணத் தரகர்களுக்கு {cap} வரன்கள் வரை 30 நாட்களுக்கு {broker}.'],
+      ['கட்டணம்', 'பதிவும் முதல் மாதமும் இலவசம். அதன் பின் மணமகள், மணமகனுக்கு 30 நாட்களுக்கு {person}; திருமணத் தரகர்களுக்கு {cap} வரன்கள் வரை 30 நாட்களுக்கு {broker}.'],
       nearbyBlock('ta'),
     ],
     faq: [
@@ -191,7 +191,7 @@ function sidePage(c, side) {
       ['What you see on a bride profile', `Age, city, education, profession and marital status, with a verified mark. A bride's name, phone number and photo are shared only when her side accepts your interest. That privacy is why families of brides in ${c.en} feel safe registering.`],
       ['Matched both ways', `You see a bride only if her age fits the range you chose and the groom's age fits the range her family chose. Brides from ${c.en} come first.`],
       ['Who can register', `Grooms aged 21 and above, or a parent or relative on the groom's behalf with his consent. Every groom is verified with an ID and photo before he can see anyone.`],
-      ['Price', 'Registration and the first 3 months are free, then {person} per 30 days. Up to {monthly} verified matches a month.'],
+      ['Price', 'Registration and the first month is free, then {person} per 30 days. Up to {monthly} verified matches a month.'],
       rel('en'),
     ],
     faq: [
@@ -201,14 +201,14 @@ function sidePage(c, side) {
   } : {
     short: `Grooms in ${c.en}`,
     title: `Muslim Grooms in ${c.en}: Verified Groom Profiles | ENikah`,
-    desc: `Looking for a Muslim groom from ${c.en}? See ID-verified groom profiles with ${c.en} shown first. Contacts are shared only when both families accept. Register free, first 3 months free.`,
+    desc: `Looking for a Muslim groom from ${c.en}? See ID-verified groom profiles with ${c.en} shown first. Contacts are shared only when both families accept. Register free, first month free.`,
     h1: `Muslim grooms from ${c.en}`,
     lede: `For brides and their families looking for a groom from ${c.en}: register the bride's profile free, get verified, and receive matching groom profiles from ${c.en} first, with her details kept private.`,
     body: [
       ['What you see on a groom profile', 'Age, city, education, profession and marital status, with a verified mark. Name, phone number and photo are shared only when both sides accept an interest.'],
       ['The bride stays private', `Her name, number and photo are never shown to anyone until her family accepts. Only verified members can see her profile card at all.`],
       ['Who can register', `Brides aged 18 and above, or a parent, brother or other relative on her behalf with her consent. We encourage the wali to be part of every conversation.`],
-      ['Price', 'Registration and the first 3 months are free, then {person} per 30 days. Up to {monthly} verified matches a month.'],
+      ['Price', 'Registration and the first month is free, then {person} per 30 days. Up to {monthly} verified matches a month.'],
       rel('en'),
     ],
     faq: [
@@ -226,7 +226,7 @@ function sidePage(c, side) {
       ['மணமகள் சுயவிவரத்தில் என்ன தெரியும்', `வயது, ஊர், கல்வி, தொழில், திருமண நிலை, சரிபார்ப்புக் குறி. மணமகள் தரப்பு உங்கள் விருப்பத்தை ஏற்ற பின்பே பெயர், எண், புகைப்படம் பகிரப்படும். இந்தத் தனியுரிமையால்தான் ${c.ta} மணமகள் குடும்பங்கள் நம்பிக்கையுடன் பதிவு செய்கிறார்கள்.`],
       ['இரு தரப்புப் பொருத்தம்', `நீங்கள் தேர்வு செய்த வயது வரம்புக்கு மணமகளும், அவர்கள் தேர்வு செய்த வரம்புக்கு மணமகனும் பொருந்தினால் மட்டுமே காட்டப்படும். ${c.ta} மணமகள்கள் முதலில்.`],
       ['யார் பதிவு செய்யலாம்', '21 வயதுக்கு மேற்பட்ட மணமகன்கள், அல்லது அவரின் சம்மதத்துடன் பெற்றோர், உறவினர். ஒவ்வொரு மணமகனும் யாரையும் காணும் முன் அடையாள ஆவணம், புகைப்படத்துடன் சரிபார்க்கப்படுவார்.'],
-      ['கட்டணம்', 'பதிவும் முதல் 3 மாதங்களும் இலவசம்; பின் 30 நாட்களுக்கு {person}. மாதம் {monthly} வரை சரிபார்க்கப்பட்ட வரன்கள்.'],
+      ['கட்டணம்', 'பதிவும் முதல் மாதமும் இலவசம்; பின் 30 நாட்களுக்கு {person}. மாதம் {monthly} வரை சரிபார்க்கப்பட்ட வரன்கள்.'],
       rel('ta'),
     ],
     faq: [
@@ -236,14 +236,14 @@ function sidePage(c, side) {
   } : {
     short: `${c.ta} மணமகன்கள்`,
     title: `${c.ta} முஸ்லிம் மணமகன்: சரிபார்க்கப்பட்ட சுயவிவரங்கள் | ENikah`,
-    desc: `${c.ta} பகுதி முஸ்லிம் மணமகன் தேடுகிறீர்களா? அடையாளம் சரிபார்க்கப்பட்ட மணமகன் சுயவிவரங்கள், ${c.ta} முதலில். இரு குடும்பமும் ஏற்ற பின்பே தொடர்பு விவரங்கள். முதல் 3 மாதங்கள் இலவசம்.`,
+    desc: `${c.ta} பகுதி முஸ்லிம் மணமகன் தேடுகிறீர்களா? அடையாளம் சரிபார்க்கப்பட்ட மணமகன் சுயவிவரங்கள், ${c.ta} முதலில். இரு குடும்பமும் ஏற்ற பின்பே தொடர்பு விவரங்கள். முதல் மாதம் இலவசம்.`,
     h1: `${c.ta} முஸ்லிம் மணமகன்கள்`,
     lede: `${c.ta} பகுதியில் மணமகன் தேடும் மணமகள்களுக்கும் குடும்பங்களுக்கும்: மணமகளின் சுயவிவரத்தை இலவசமாகப் பதிவு செய்யுங்கள்; அவரின் விவரங்கள் மறைவாகவே இருக்கும்; சரிபார்க்கப்பட்டதும் ${c.ta} மணமகன் வரன்கள் முதலில் கிடைக்கும்.`,
     body: [
       ['மணமகன் சுயவிவரத்தில் என்ன தெரியும்', 'வயது, ஊர், கல்வி, தொழில், திருமண நிலை, சரிபார்ப்புக் குறி. இரு தரப்பும் ஏற்ற பின்பே பெயர், எண், புகைப்படம் பகிரப்படும்.'],
       ['மணமகளின் தனியுரிமை', 'அவரின் குடும்பம் ஏற்கும் வரை அவரின் பெயர், எண், புகைப்படம் யாருக்கும் காட்டப்படாது. சரிபார்க்கப்பட்ட உறுப்பினர்கள் மட்டுமே அவரின் சுயவிவர அட்டையைக் காண முடியும்.'],
       ['யார் பதிவு செய்யலாம்', '18 வயதுக்கு மேற்பட்ட மணமகள்கள், அல்லது அவரின் சம்மதத்துடன் பெற்றோர், சகோதரர், உறவினர். ஒவ்வொரு உரையாடலிலும் வலீ உடனிருக்க ஊக்குவிக்கிறோம்.'],
-      ['கட்டணம்', 'பதிவும் முதல் 3 மாதங்களும் இலவசம்; பின் 30 நாட்களுக்கு {person}. மாதம் {monthly} வரை சரிபார்க்கப்பட்ட வரன்கள்.'],
+      ['கட்டணம்', 'பதிவும் முதல் மாதமும் இலவசம்; பின் 30 நாட்களுக்கு {person}. மாதம் {monthly} வரை சரிபார்க்கப்பட்ட வரன்கள்.'],
       rel('ta'),
     ],
     faq: [
@@ -268,8 +268,8 @@ function regionPage(key) {
     title: abroad ? 'NRI Muslim Matrimony: Gulf, Singapore, Malaysia & UK | ENikah'
       : india ? 'Muslim Matrimony India: Verified Brides & Grooms | ENikah'
       : `Muslim Matrimony ${R.en}: Verified Brides & Grooms | ENikah`,
-    desc: abroad ? 'Muslim matrimony for NRI families in Dubai, Abu Dhabi, Riyadh, Jeddah, Doha, Kuwait, Muscat, Bahrain, Singapore, Malaysia and the UK. Verified profiles, home-town matches, first 3 months free.'
-      : `Verified Muslim matrimony for families across ${R.en}. ID-checked brides and grooms, same-city matches first, contacts shared only when both families accept. First 3 months free.`,
+    desc: abroad ? 'Muslim matrimony for NRI families in Dubai, Abu Dhabi, Riyadh, Jeddah, Doha, Kuwait, Muscat, Bahrain, Singapore, Malaysia and the UK. Verified profiles, home-town matches, first month free.'
+      : `Verified Muslim matrimony for families across ${R.en}. ID-checked brides and grooms, same-city matches first, contacts shared only when both families accept. First month free.`,
     h1: abroad ? 'NRI Muslim matrimony for Gulf and overseas families' : `Muslim matrimony in ${R.en}`,
     lede: abroad ? 'Many Indian Muslim families live in the Gulf, Singapore, Malaysia and the UK while the family home is in India. ENikah helps you find a verified match where you live or in your home town.'
       : india ? 'ENikah started with Tamil-speaking Muslim families and is open to families from every Indian state. Every profile is verified by hand, and matches from your own city are shown first.'
@@ -278,20 +278,20 @@ function regionPage(key) {
       ['How matching works', 'Enter your city. Verified matches from the same city are shown first, then from other towns, and you see a profile only if each side fits the other\'s age choice. Up to {monthly} new matches a month.'],
       ['Verified and private', 'Every member uploads an ID and a photo that our admin checks. Names, phone numbers and photos are shared only when both sides accept an interest.'],
       ...(abroad ? [['Visas and documents', 'If the bride or groom works abroad, plan the marriage registration and certificate attestation early, as Gulf family visas usually ask for an attested marriage certificate. See our marriage registration guide.']] : []),
-      ['Price', 'Registration and the first 3 months are free, then {person} per 30 days for brides and grooms and {broker} for brokers.'],
+      ['Price', 'Registration and the first month is free, then {person} per 30 days for brides and grooms and {broker} for brokers.'],
       block('en'),
     ],
     faq: [
       [abroad ? 'Can NRIs in the Gulf register on ENikah?' : `Can families from ${R.en} register on ENikah?`, abroad ? 'Yes. Register with an Indian or overseas mobile number reachable on WhatsApp, enter your city, and upload an ID and photo for verification.' : `Yes. Families from anywhere in ${R.en} can register. Matches from your own city are shown first.`],
-      ['Is ENikah free?', 'Registration and the first 3 months are free. After that a plan is {person} per 30 days.'],
+      ['Is ENikah free?', 'Registration and the first month is free. After that a plan is {person} per 30 days.'],
     ],
   };
   const ta = {
     short: abroad ? 'வெளிநாடு வாழ் இந்தியர்' : R.ta,
     title: abroad ? 'வெளிநாடு வாழ் முஸ்லிம் மேட்ரிமோனி: வளைகுடா, சிங்கப்பூர், மலேசியா | ENikah'
       : `${R.ta} முஸ்லிம் மேட்ரிமோனி: சரிபார்க்கப்பட்ட மணமகள், மணமகன் | ENikah`,
-    desc: abroad ? 'துபாய், அபுதாபி, ரியாத், ஜித்தா, தோஹா, குவைத், மஸ்கட், பஹ்ரைன், சிங்கப்பூர், மலேசியா, இங்கிலாந்தில் வாழும் முஸ்லிம் குடும்பங்களுக்கான மேட்ரிமோனி. சரிபார்க்கப்பட்ட சுயவிவரங்கள், முதல் 3 மாதங்கள் இலவசம்.'
-      : `${R.ta} முழுவதும் உள்ள முஸ்லிம் குடும்பங்களுக்கான சரிபார்க்கப்பட்ட மேட்ரிமோனி. அதே ஊர் வரன்கள் முதலில்; இரு குடும்பமும் ஏற்ற பின்பே தொடர்பு விவரங்கள். முதல் 3 மாதங்கள் இலவசம்.`,
+    desc: abroad ? 'துபாய், அபுதாபி, ரியாத், ஜித்தா, தோஹா, குவைத், மஸ்கட், பஹ்ரைன், சிங்கப்பூர், மலேசியா, இங்கிலாந்தில் வாழும் முஸ்லிம் குடும்பங்களுக்கான மேட்ரிமோனி. சரிபார்க்கப்பட்ட சுயவிவரங்கள், முதல் மாதம் இலவசம்.'
+      : `${R.ta} முழுவதும் உள்ள முஸ்லிம் குடும்பங்களுக்கான சரிபார்க்கப்பட்ட மேட்ரிமோனி. அதே ஊர் வரன்கள் முதலில்; இரு குடும்பமும் ஏற்ற பின்பே தொடர்பு விவரங்கள். முதல் மாதம் இலவசம்.`,
     h1: abroad ? 'வளைகுடா, வெளிநாடு வாழ் குடும்பங்களுக்கான முஸ்லிம் மேட்ரிமோனி' : `${R.ta} முஸ்லிம் மேட்ரிமோனி`,
     lede: abroad ? 'பல இந்திய முஸ்லிம் குடும்பங்கள் வளைகுடா, சிங்கப்பூர், மலேசியா, இங்கிலாந்தில் வசிக்கின்றன; குடும்ப வீடு இந்தியாவில். நீங்கள் வசிக்கும் இடத்திலோ சொந்த ஊரிலோ சரிபார்க்கப்பட்ட வரனைக் கண்டறிய ENikah உதவுகிறது.'
       : india ? 'ENikah தமிழ் பேசும் முஸ்லிம் குடும்பங்களுடன் தொடங்கியது; இந்தியாவின் எல்லா மாநிலக் குடும்பங்களும் பதிவு செய்யலாம். ஒவ்வொரு சுயவிவரமும் நேரடியாகச் சரிபார்க்கப்படுகிறது; உங்கள் ஊர் வரன்கள் முதலில்.'
@@ -300,12 +300,12 @@ function regionPage(key) {
       ['பொருத்தம் எப்படி', 'உங்கள் ஊரைப் பதிவு செய்யுங்கள். அதே ஊரின் சரிபார்க்கப்பட்ட வரன்கள் முதலில், பின் மற்ற ஊர்கள்; இரு தரப்பின் வயது விருப்பமும் பொருந்தினால் மட்டுமே காட்டப்படும். மாதம் {monthly} வரை புதிய வரன்கள்.'],
       ['சரிபார்ப்பும் தனியுரிமையும்', 'ஒவ்வொரு உறுப்பினரும் அடையாள ஆவணமும் புகைப்படமும் பதிவேற்றுகிறார்கள்; நிர்வாகி சரிபார்க்கிறார். இரு தரப்பும் ஏற்ற பின்பே பெயர், எண், புகைப்படம் பகிரப்படும்.'],
       ...(abroad ? [['விசா, ஆவணங்கள்', 'மணமகள் அல்லது மணமகன் வெளிநாட்டில் வேலை செய்தால், திருமணப் பதிவையும் சான்றிதழ் அட்டெஸ்டேஷனையும் முன்கூட்டியே திட்டமிடுங்கள்; வளைகுடா குடும்ப விசாவுக்குப் பொதுவாக அட்டெஸ்ட் செய்யப்பட்ட திருமணச் சான்றிதழ் கேட்கப்படும். எங்கள் திருமணப் பதிவு வழிகாட்டியைப் பாருங்கள்.']] : []),
-      ['கட்டணம்', 'பதிவும் முதல் 3 மாதங்களும் இலவசம்; பின் மணமகள், மணமகனுக்கு 30 நாட்களுக்கு {person}, தரகர்களுக்கு {broker}.'],
+      ['கட்டணம்', 'பதிவும் முதல் மாதமும் இலவசம்; பின் மணமகள், மணமகனுக்கு 30 நாட்களுக்கு {person}, தரகர்களுக்கு {broker}.'],
       block('ta'),
     ],
     faq: [
       [abroad ? 'வளைகுடாவில் வாழும் இந்தியர்கள் ENikah-வில் பதிவு செய்யலாமா?' : `${R.ta} குடும்பங்கள் ENikah-வில் பதிவு செய்யலாமா?`, abroad ? 'ஆம். WhatsApp-இல் தொடர்பு கொள்ளக்கூடிய இந்திய அல்லது வெளிநாட்டு கைபேசி எண்ணுடன் பதிவு செய்து, உங்கள் ஊரைச் சேர்த்து, சரிபார்ப்புக்கு அடையாள ஆவணம், புகைப்படம் பதிவேற்றுங்கள்.' : `ஆம். ${R.ta} எங்கிருந்தும் பதிவு செய்யலாம். உங்கள் ஊர் வரன்கள் முதலில் காட்டப்படும்.`],
-      ['ENikah இலவசமா?', 'பதிவும் முதல் 3 மாதங்களும் இலவசம். அதன் பின் 30 நாட்களுக்கு {person}.'],
+      ['ENikah இலவசமா?', 'பதிவும் முதல் மாதமும் இலவசம். அதன் பின் 30 நாட்களுக்கு {person}.'],
     ],
   };
   return { path: R.path, parent: R.parent ? REGIONS[R.parent].path : null, kind: 'region', updated: GEN_UPDATED, en, ta };
@@ -330,14 +330,14 @@ function professionPage(p) {
     en: {
       short: `${p.en} matrimony`,
       title: `Muslim ${p.en} Matrimony: Verified ${p.en} Brides & Grooms | ENikah`,
-      desc: `Muslim matrimony for ${p.plural} and families looking for one. ID-verified profiles with education and profession shown, two-way age matching, same city first. First 3 months free.`,
+      desc: `Muslim matrimony for ${p.plural} and families looking for one. ID-verified profiles with education and profession shown, two-way age matching, same city first. First month free.`,
       h1: `Muslim matrimony for ${p.plural}`,
       lede: `Looking for a ${p.en.toLowerCase()} bride or groom, or are you one yourself? On ENikah every verified profile shows education and profession, so the right families can find each other.`,
       body: [
         [`Why ${p.plural} choose ENikah`, p.whyEn],
         ['Profession shown on every card', 'Matching is on age, both ways, with your city first. Education and profession are shown on each card, so you decide whom to send an interest to. Name, number and photo are shared only when both sides accept.'],
         ['Verified by hand', 'Every member uploads an ID and a photo that our admin checks before the profile is shown. The ID is deleted after checking.'],
-        ['Price', 'Registration and the first 3 months are free, then {person} per 30 days. Up to {monthly} verified matches a month.'],
+        ['Price', 'Registration and the first month is free, then {person} per 30 days. Up to {monthly} verified matches a month.'],
       ],
       faq: [
         [`Is there a matrimony site for Muslim ${p.plural}?`, `ENikah is a verified Muslim matrimony site where profession and education are shown on every profile, so ${p.plural} and families looking for one can find each other.`],
@@ -347,14 +347,14 @@ function professionPage(p) {
     ta: {
       short: `${p.ta} மேட்ரிமோனி`,
       title: `முஸ்லிம் ${p.ta} மேட்ரிமோனி: சரிபார்க்கப்பட்ட மணமகள், மணமகன் | ENikah`,
-      desc: `${p.ta} மணமகள், மணமகன்களுக்கும் அவர்களைத் தேடும் குடும்பங்களுக்குமான முஸ்லிம் மேட்ரிமோனி. கல்வி, தொழில் தெரியும் சரிபார்க்கப்பட்ட சுயவிவரங்கள்; அதே ஊர் முதலில். முதல் 3 மாதங்கள் இலவசம்.`,
+      desc: `${p.ta} மணமகள், மணமகன்களுக்கும் அவர்களைத் தேடும் குடும்பங்களுக்குமான முஸ்லிம் மேட்ரிமோனி. கல்வி, தொழில் தெரியும் சரிபார்க்கப்பட்ட சுயவிவரங்கள்; அதே ஊர் முதலில். முதல் மாதம் இலவசம்.`,
       h1: `${p.ta} முஸ்லிம் மேட்ரிமோனி`,
       lede: `${p.ta} மணமகள் அல்லது மணமகன் தேடுகிறீர்களா, அல்லது நீங்களே ${p.ta} துறையினரா? ENikah-வில் ஒவ்வொரு சரிபார்க்கப்பட்ட சுயவிவரத்திலும் கல்வியும் தொழிலும் தெரியும்; சரியான குடும்பங்கள் ஒருவரையொருவர் கண்டறியலாம்.`,
       body: [
         [`${p.ta} துறையினர் ENikah-வைத் தேர்வு செய்வது ஏன்`, p.whyTa],
         ['ஒவ்வொரு அட்டையிலும் தொழில்', 'பொருத்தம் வயது அடிப்படையில், இரு தரப்புக்கும்; உங்கள் ஊர் முதலில். ஒவ்வொரு அட்டையிலும் கல்வியும் தொழிலும் தெரியும்; யாருக்கு விருப்பம் அனுப்புவது என்று நீங்களே முடிவு செய்யுங்கள். இரு தரப்பும் ஏற்ற பின்பே பெயர், எண், புகைப்படம் பகிரப்படும்.'],
         ['நேரடிச் சரிபார்ப்பு', 'ஒவ்வொரு உறுப்பினரும் அடையாள ஆவணமும் புகைப்படமும் பதிவேற்றுகிறார்கள்; சுயவிவரம் காட்டப்படும் முன் நிர்வாகி சரிபார்க்கிறார். சரிபார்த்த பின் ஆவணம் நீக்கப்படும்.'],
-        ['கட்டணம்', 'பதிவும் முதல் 3 மாதங்களும் இலவசம்; பின் 30 நாட்களுக்கு {person}. மாதம் {monthly} வரை சரிபார்க்கப்பட்ட வரன்கள்.'],
+        ['கட்டணம்', 'பதிவும் முதல் மாதமும் இலவசம்; பின் 30 நாட்களுக்கு {person}. மாதம் {monthly} வரை சரிபார்க்கப்பட்ட வரன்கள்.'],
       ],
       faq: [
         [`முஸ்லிம் ${p.ta} துறையினருக்கான மேட்ரிமோனி உள்ளதா?`, `ENikah சரிபார்க்கப்பட்ட முஸ்லிம் மேட்ரிமோனி; ஒவ்வொரு சுயவிவரத்திலும் தொழிலும் கல்வியும் தெரியும். எனவே ${p.ta} துறையினரும் அவர்களைத் தேடும் குடும்பங்களும் ஒருவரையொருவர் கண்டறியலாம்.`],
@@ -384,7 +384,7 @@ function sideHub(side) {
         ['Ages', 'Brides can register from 18 and grooms from 21, in line with Indian law.'],
         block('en'),
       ],
-      faq: [[bride ? 'Where can I find verified Muslim bride profiles?' : 'Where can I find verified Muslim groom profiles?', `On ENikah every ${bride ? 'bride' : 'groom'} is checked with an ID and photo before the profile is shown. Registration and the first 3 months are free.`]],
+      faq: [[bride ? 'Where can I find verified Muslim bride profiles?' : 'Where can I find verified Muslim groom profiles?', `On ENikah every ${bride ? 'bride' : 'groom'} is checked with an ID and photo before the profile is shown. Registration and the first month is free.`]],
     },
     ta: {
       short: bride ? 'முஸ்லிம் மணமகள்கள்' : 'முஸ்லிம் மணமகன்கள்',
@@ -399,7 +399,7 @@ function sideHub(side) {
         ['வயது', 'இந்தியச் சட்டப்படி மணமகள் 18 வயதிலிருந்தும் மணமகன் 21 வயதிலிருந்தும் பதிவு செய்யலாம்.'],
         block('ta'),
       ],
-      faq: [[bride ? 'சரிபார்க்கப்பட்ட முஸ்லிம் மணமகள் சுயவிவரங்கள் எங்கே கிடைக்கும்?' : 'சரிபார்க்கப்பட்ட முஸ்லிம் மணமகன் சுயவிவரங்கள் எங்கே கிடைக்கும்?', `ENikah-வில் ஒவ்வொரு ${bride ? 'மணமகளும்' : 'மணமகனும்'} சுயவிவரம் காட்டப்படும் முன் அடையாள ஆவணம், புகைப்படத்துடன் சரிபார்க்கப்படுகிறார். பதிவும் முதல் 3 மாதங்களும் இலவசம்.`]],
+      faq: [[bride ? 'சரிபார்க்கப்பட்ட முஸ்லிம் மணமகள் சுயவிவரங்கள் எங்கே கிடைக்கும்?' : 'சரிபார்க்கப்பட்ட முஸ்லிம் மணமகன் சுயவிவரங்கள் எங்கே கிடைக்கும்?', `ENikah-வில் ஒவ்வொரு ${bride ? 'மணமகளும்' : 'மணமகனும்'} சுயவிவரம் காட்டப்படும் முன் அடையாள ஆவணம், புகைப்படத்துடன் சரிபார்க்கப்படுகிறார். பதிவும் முதல் மாதமும் இலவசம்.`]],
     },
   };
 }

@@ -9,10 +9,10 @@ export const waLink = (phone, text) => `https://wa.me/${String(phone).replace(/\
 
 // Stage → message (English + Tamil). {link} is filled in.
 const MSG = {
-  email: ['Assalamu alaikum, this is the ENikah team. You started registering on ENikah but did not verify your email. Log in to get a new code and finish: {link} — the first 3 months are free.',
-    'அஸ்ஸலாமு அலைக்கும், ENikah குழுவிலிருந்து. ENikah-இல் பதிவைத் தொடங்கினீர்கள், ஆனால் மின்னஞ்சலைச் சரிபார்க்கவில்லை. உள்நுழைந்து புதிய குறியீட்டைப் பெற்று முடியுங்கள்: {link} — முதல் 3 மாதங்கள் இலவசம்.'],
-  profile: ['Assalamu alaikum, this is the ENikah team. Your registration is not complete yet — please add the profile details here: {link}. It takes 2 minutes and the first 3 months are free.',
-    'அஸ்ஸலாமு அலைக்கும், ENikah குழுவிலிருந்து. உங்கள் பதிவு இன்னும் முடியவில்லை — சுயவிவர விவரங்களை இங்கே சேர்க்கவும்: {link}. 2 நிமிடம் போதும்; முதல் 3 மாதங்கள் இலவசம்.'],
+  email: ['Assalamu alaikum, this is the ENikah team. You started registering on ENikah but did not verify your email. Log in to get a new code and finish: {link} — the first month is free.',
+    'அஸ்ஸலாமு அலைக்கும், ENikah குழுவிலிருந்து. ENikah-இல் பதிவைத் தொடங்கினீர்கள், ஆனால் மின்னஞ்சலைச் சரிபார்க்கவில்லை. உள்நுழைந்து புதிய குறியீட்டைப் பெற்று முடியுங்கள்: {link} — முதல் மாதம் இலவசம்.'],
+  profile: ['Assalamu alaikum, this is the ENikah team. Your registration is not complete yet — please add the profile details here: {link}. It takes 2 minutes and the first month is free.',
+    'அஸ்ஸலாமு அலைக்கும், ENikah குழுவிலிருந்து. உங்கள் பதிவு இன்னும் முடியவில்லை — சுயவிவர விவரங்களை இங்கே சேர்க்கவும்: {link}. 2 நிமிடம் போதும்; முதல் மாதம் இலவசம்.'],
   docs: ['Assalamu alaikum, this is the ENikah team. Please upload an ID proof and a recent photo to get verified: {link}. Only verified profiles are shown to families, and the ID is deleted after checking.',
     'அஸ்ஸலாமு அலைக்கும், ENikah குழுவிலிருந்து. சரிபார்ப்புக்கு அடையாள ஆவணம் மற்றும் சமீபத்திய புகைப்படத்தைப் பதிவேற்றவும்: {link}. சரிபார்க்கப்பட்ட சுயவிவரங்கள் மட்டுமே குடும்பங்களுக்குக் காட்டப்படும்; சரிபார்த்த பின் அடையாள ஆவணம் நீக்கப்படும்.'],
   verified: ['Assalamu alaikum, this is the ENikah team. Your profile {code} is now verified! You can see matching profiles here: {link}',

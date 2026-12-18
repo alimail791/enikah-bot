@@ -373,14 +373,14 @@ const ANSWERS = [
         ['Are name, number and photo hidden?', 'Yes, until both sides accept an interest.'],
         ['Are inactive profiles removed?', 'Yes. Profiles without an active plan are hidden at once.'],
         ['Is it in Tamil?', 'Yes. The whole site, messages and reminders are in Tamil and English.'],
-        ['Is the price clear?', 'Free registration and first 3 months, then {person} per 30 days. No hidden packages.'],
+        ['Is the price clear?', 'Free registration and first month, then {person} per 30 days. No hidden packages.'],
         ['Is matching two-way?', 'Yes. You see a profile only if each side fits the other\'s age choice.'],
         ['Can you report and block?', 'Yes. Any profile can be reported; the admin can block it for everyone.'],
       ].map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</tbody></table>` },
       ['A fair note', 'ENikah is a newer service, so the number of profiles in smaller towns is still growing. Matches come from your own city first and then from other towns, and each new family that registers makes it better for everyone nearby.'],
     ],
     faq: [
-      ['Which is the best Muslim matrimony site in Tamil Nadu?', 'Look for hand-verified profiles, hidden contacts until both accept, only active profiles, Tamil language, clear pricing and two-way matching. ENikah offers all of these, with registration and the first 3 months free.'],
+      ['Which is the best Muslim matrimony site in Tamil Nadu?', 'Look for hand-verified profiles, hidden contacts until both accept, only active profiles, Tamil language, clear pricing and two-way matching. ENikah offers all of these, with registration and the first month free.'],
       ['Is there a Tamil Muslim matrimony site with verified profiles?', 'Yes. ENikah checks every bride, groom and broker with an ID and photo before the profile is shown, and the site works fully in Tamil.'],
     ],
   }, {
@@ -395,14 +395,14 @@ const ANSWERS = [
         ['பெயர், எண், புகைப்படம் மறைவாக உள்ளதா?', 'ஆம், இரு தரப்பும் விருப்பத்தை ஏற்கும் வரை.'],
         ['செயலில் இல்லாத சுயவிவரங்கள் நீக்கப்படுகின்றனவா?', 'ஆம். செயலில் உள்ள திட்டம் இல்லாத சுயவிவரங்கள் உடனே மறைக்கப்படும்.'],
         ['தமிழில் உள்ளதா?', 'ஆம். முழு இணையதளமும், செய்திகளும், நினைவூட்டல்களும் தமிழிலும் ஆங்கிலத்திலும்.'],
-        ['கட்டணம் தெளிவாக உள்ளதா?', 'இலவசப் பதிவு, முதல் 3 மாதங்கள் இலவசம்; பின் 30 நாட்களுக்கு {person}. மறைமுகத் தொகுப்புகள் இல்லை.'],
+        ['கட்டணம் தெளிவாக உள்ளதா?', 'இலவசப் பதிவு, முதல் மாதம் இலவசம்; பின் 30 நாட்களுக்கு {person}. மறைமுகத் தொகுப்புகள் இல்லை.'],
         ['பொருத்தம் இரு தரப்புக்குமா?', 'ஆம். இரு தரப்பின் வயது விருப்பமும் பொருந்தினால் மட்டுமே சுயவிவரம் காட்டப்படும்.'],
         ['புகார் செய்து தடுக்க முடியுமா?', 'ஆம். எந்தச் சுயவிவரம் பற்றியும் புகார் செய்யலாம்; நிர்வாகி அனைவருக்கும் தடுக்கலாம்.'],
       ].map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</tbody></table>` },
       ['ஒரு நேர்மையான குறிப்பு', 'ENikah புதிய சேவை; சிறிய ஊர்களில் சுயவிவர எண்ணிக்கை இன்னும் வளர்ந்து வருகிறது. வரன்கள் முதலில் உங்கள் ஊரிலிருந்தும் பின் மற்ற ஊர்களிலிருந்தும் வரும்; பதிவு செய்யும் ஒவ்வொரு புதிய குடும்பமும் அருகிலுள்ள அனைவருக்கும் பயனளிக்கிறது.'],
     ],
     faq: [
-      ['தமிழ்நாட்டின் சிறந்த முஸ்லிம் மேட்ரிமோனி தளம் எது?', 'நேரடியாகச் சரிபார்க்கப்பட்ட சுயவிவரங்கள், இருவரும் ஏற்கும் வரை மறைவான தொடர்பு, செயலில் உள்ள சுயவிவரங்கள் மட்டும், தமிழ், தெளிவான கட்டணம், இரு தரப்புப் பொருத்தம் ஆகியவற்றைப் பாருங்கள். ENikah இவை அனைத்தையும் தருகிறது; பதிவும் முதல் 3 மாதங்களும் இலவசம்.'],
+      ['தமிழ்நாட்டின் சிறந்த முஸ்லிம் மேட்ரிமோனி தளம் எது?', 'நேரடியாகச் சரிபார்க்கப்பட்ட சுயவிவரங்கள், இருவரும் ஏற்கும் வரை மறைவான தொடர்பு, செயலில் உள்ள சுயவிவரங்கள் மட்டும், தமிழ், தெளிவான கட்டணம், இரு தரப்புப் பொருத்தம் ஆகியவற்றைப் பாருங்கள். ENikah இவை அனைத்தையும் தருகிறது; பதிவும் முதல் மாதமும் இலவசம்.'],
       ['சரிபார்க்கப்பட்ட சுயவிவரங்கள் கொண்ட தமிழ் முஸ்லிம் மேட்ரிமோனி உள்ளதா?', 'ஆம். ENikah ஒவ்வொரு மணமகள், மணமகன், தரகரையும் சுயவிவரம் காட்டப்படும் முன் அடையாள ஆவணம், புகைப்படத்துடன் சரிபார்க்கிறது; இணையதளம் முழுமையாகத் தமிழில் இயங்குகிறது.'],
     ],
   }, { featured: true }),
@@ -410,33 +410,33 @@ const ANSWERS = [
   simple('/free-muslim-matrimony', {
     short: 'Free Muslim matrimony',
     title: 'Free Muslim Matrimony Registration: First 3 Months Free | ENikah',
-    desc: 'Register free on ENikah, a verified Muslim matrimony site. All features free for the first 3 months: verification, up to 5 matches a month, interests and contact sharing. Then {person} per 30 days.',
+    desc: 'Register free on ENikah, a verified Muslim matrimony site. All features free for the first month: verification, up to 5 matches a month, interests and contact sharing. Then {person} per 30 days.',
     h1: 'Free Muslim matrimony registration',
-    lede: 'Registration on ENikah is free, and so are the first 3 months with every feature switched on. No card or payment is needed to start.',
+    lede: 'Registration on ENikah is free, and so are the first month with every feature switched on. No card or payment is needed to start.',
     body: [
-      { h: 'Free for your first 3 months', html: ul(['Create a profile for yourself or a family member', 'ID and photo verification by our admin', 'Up to {monthly} verified matches every month', 'Send and accept interests', 'See name, phone and photo when both sides accept']) },
-      ['After 3 months', 'Continue for {person} per 30 days (brides and grooms) or {broker} per 30 days (brokers). If you do not renew, your profile is simply hidden; nothing is charged automatically.'],
+      { h: 'Free for your first month', html: ul(['Create a profile for yourself or a family member', 'ID and photo verification by our admin', 'Up to {monthly} verified matches every month', 'Send and accept interests', 'See name, phone and photo when both sides accept']) },
+      ['After the first month', 'Continue for {person} per 30 days (brides and grooms) or {broker} per 30 days (brokers). If you do not renew, your profile is simply hidden; nothing is charged automatically.'],
       ['Why not free forever?', 'Hand-checking every ID costs time, and a small fee keeps the site full of families who are actively searching instead of old, forgotten profiles.'],
     ],
-    faq: [['Is there a completely free Muslim matrimony site?', 'ENikah is free to register and free for the first 3 months with all features. After that it is {person} per 30 days, and nothing renews automatically.']],
+    faq: [['Is there a completely free Muslim matrimony site?', 'ENikah is free to register and free for the first month with all features. After that it is {person} per 30 days, and nothing renews automatically.']],
   }, {
     short: 'இலவச முஸ்லிம் மேட்ரிமோனி',
-    title: 'இலவச முஸ்லிம் மேட்ரிமோனி பதிவு: முதல் 3 மாதங்கள் இலவசம் | ENikah',
-    desc: 'சரிபார்க்கப்பட்ட முஸ்லிம் மேட்ரிமோனியான ENikah-வில் இலவசமாகப் பதிவு செய்யுங்கள். முதல் 3 மாதங்கள் எல்லா வசதிகளும் இலவசம்: சரிபார்ப்பு, மாதம் 5 வரை வரன்கள், விருப்பங்கள், தொடர்பு பகிர்வு. பின் 30 நாட்களுக்கு {person}.',
+    title: 'இலவச முஸ்லிம் மேட்ரிமோனி பதிவு: முதல் மாதம் இலவசம் | ENikah',
+    desc: 'சரிபார்க்கப்பட்ட முஸ்லிம் மேட்ரிமோனியான ENikah-வில் இலவசமாகப் பதிவு செய்யுங்கள். முதல் மாதம் எல்லா வசதிகளும் இலவசம்: சரிபார்ப்பு, மாதம் 5 வரை வரன்கள், விருப்பங்கள், தொடர்பு பகிர்வு. பின் 30 நாட்களுக்கு {person}.',
     h1: 'இலவச முஸ்லிம் மேட்ரிமோனி பதிவு',
-    lede: 'ENikah-வில் பதிவு இலவசம்; எல்லா வசதிகளுடன் முதல் 3 மாதங்களும் இலவசம். தொடங்க அட்டையோ பணமோ தேவையில்லை.',
+    lede: 'ENikah-வில் பதிவு இலவசம்; எல்லா வசதிகளுடன் முதல் மாதமும் இலவசம். தொடங்க அட்டையோ பணமோ தேவையில்லை.',
     body: [
-      { h: 'முதல் 3 மாதங்கள் இலவசம்', html: ul(['உங்களுக்கோ குடும்பத்தினருக்கோ சுயவிவரம் உருவாக்குங்கள்', 'நிர்வாகியின் அடையாள ஆவணம், புகைப்படச் சரிபார்ப்பு', 'ஒவ்வொரு மாதமும் {monthly} வரை சரிபார்க்கப்பட்ட வரன்கள்', 'விருப்பம் அனுப்புதல், ஏற்றல்', 'இரு தரப்பும் ஏற்றதும் பெயர், எண், புகைப்படம்']) },
-      ['3 மாதங்களுக்குப் பின்', 'மணமகள், மணமகனுக்கு 30 நாட்களுக்கு {person}, தரகர்களுக்கு {broker} செலுத்தித் தொடரலாம். புதுப்பிக்காவிட்டால் சுயவிவரம் மறைக்கப்படும்; தானாக எந்தக் கட்டணமும் எடுக்கப்படாது.'],
+      { h: 'முதல் மாதம் இலவசம்', html: ul(['உங்களுக்கோ குடும்பத்தினருக்கோ சுயவிவரம் உருவாக்குங்கள்', 'நிர்வாகியின் அடையாள ஆவணம், புகைப்படச் சரிபார்ப்பு', 'ஒவ்வொரு மாதமும் {monthly} வரை சரிபார்க்கப்பட்ட வரன்கள்', 'விருப்பம் அனுப்புதல், ஏற்றல்', 'இரு தரப்பும் ஏற்றதும் பெயர், எண், புகைப்படம்']) },
+      ['முதல் மாதத்துக்குப் பின்', 'மணமகள், மணமகனுக்கு 30 நாட்களுக்கு {person}, தரகர்களுக்கு {broker} செலுத்தித் தொடரலாம். புதுப்பிக்காவிட்டால் சுயவிவரம் மறைக்கப்படும்; தானாக எந்தக் கட்டணமும் எடுக்கப்படாது.'],
       ['ஏன் எப்போதும் இலவசம் இல்லை?', 'ஒவ்வொரு அடையாள ஆவணத்தையும் நேரடியாகச் சரிபார்க்க நேரம் ஆகிறது; சிறிய கட்டணம் பழைய, மறக்கப்பட்ட சுயவிவரங்களுக்குப் பதிலாகத் தீவிரமாகத் தேடும் குடும்பங்களை வைத்திருக்கிறது.'],
     ],
-    faq: [['முழுமையாக இலவசமான முஸ்லிம் மேட்ரிமோனி உள்ளதா?', 'ENikah-வில் பதிவு இலவசம்; எல்லா வசதிகளுடன் முதல் 3 மாதங்களும் இலவசம். பின் 30 நாட்களுக்கு {person}; தானாகப் புதுப்பிக்கப்படாது.']],
+    faq: [['முழுமையாக இலவசமான முஸ்லிம் மேட்ரிமோனி உள்ளதா?', 'ENikah-வில் பதிவு இலவசம்; எல்லா வசதிகளுடன் முதல் மாதமும் இலவசம். பின் 30 நாட்களுக்கு {person}; தானாகப் புதுப்பிக்கப்படாது.']],
   }, { featured: true }),
 
   simple('/muslim-matrimony-for-parents', {
     short: 'Register for your son or daughter',
     title: 'Muslim Matrimony for Parents: Register Your Son or Daughter | ENikah',
-    desc: 'Parents and family members can register a son, daughter, brother or sister on ENikah with their consent. Verified matches, privacy for daughters, Tamil language, first 3 months free.',
+    desc: 'Parents and family members can register a son, daughter, brother or sister on ENikah with their consent. Verified matches, privacy for daughters, Tamil language, first month free.',
     h1: 'Register your son or daughter',
     lede: 'Most ENikah profiles are created by a parent, brother or other relative. The site is built so elders can manage everything themselves, in Tamil or English.',
     body: [
@@ -449,7 +449,7 @@ const ANSWERS = [
   }, {
     short: 'மகன், மகளுக்காகப் பதிவு',
     title: 'பெற்றோருக்கான முஸ்லிம் மேட்ரிமோனி: மகன் அல்லது மகளைப் பதிவு செய்யுங்கள் | ENikah',
-    desc: 'பெற்றோரும் குடும்பத்தினரும் மகன், மகள், சகோதரர், சகோதரியை அவர்களின் சம்மதத்துடன் ENikah-வில் பதிவு செய்யலாம். சரிபார்க்கப்பட்ட வரன்கள், மகள்களுக்குத் தனியுரிமை, தமிழ், முதல் 3 மாதங்கள் இலவசம்.',
+    desc: 'பெற்றோரும் குடும்பத்தினரும் மகன், மகள், சகோதரர், சகோதரியை அவர்களின் சம்மதத்துடன் ENikah-வில் பதிவு செய்யலாம். சரிபார்க்கப்பட்ட வரன்கள், மகள்களுக்குத் தனியுரிமை, தமிழ், முதல் மாதம் இலவசம்.',
     h1: 'உங்கள் மகன் அல்லது மகளைப் பதிவு செய்யுங்கள்',
     lede: 'பெரும்பாலான ENikah சுயவிவரங்கள் பெற்றோர், சகோதரர் அல்லது உறவினர்களால் உருவாக்கப்படுகின்றன. பெரியவர்களே தமிழிலோ ஆங்கிலத்திலோ எல்லாவற்றையும் நிர்வகிக்கும்படி இணையதளம் அமைக்கப்பட்டுள்ளது.',
     body: [
@@ -464,7 +464,7 @@ const ANSWERS = [
   simple('/muslim-matrimony-above-30', {
     short: 'Matrimony above 30',
     title: 'Muslim Matrimony Above 30: Verified Brides & Grooms 30+ | ENikah',
-    desc: 'Muslim matrimony for brides and grooms aged 30 and above. Set your own partner age range, see only profiles whose choice fits you too, verified and private. First 3 months free.',
+    desc: 'Muslim matrimony for brides and grooms aged 30 and above. Set your own partner age range, see only profiles whose choice fits you too, verified and private. First month free.',
     h1: 'Muslim matrimony for 30 and above',
     lede: 'Many brides and grooms marry after 30 because of studies, careers or family responsibilities. On ENikah you meet people who are looking for someone your age, not people who will scroll past you.',
     body: [
@@ -476,7 +476,7 @@ const ANSWERS = [
   }, {
     short: '30 வயதுக்கு மேல்',
     title: '30 வயதுக்கு மேற்பட்டோருக்கான முஸ்லிம் மேட்ரிமோனி | ENikah',
-    desc: '30 வயதுக்கு மேற்பட்ட மணமகள், மணமகன்களுக்கான முஸ்லிம் மேட்ரிமோனி. துணையின் வயது வரம்பை நீங்களே தேர்வு செய்யுங்கள்; அவர்களின் விருப்பத்துக்கும் நீங்கள் பொருந்தும் சுயவிவரங்கள் மட்டும். முதல் 3 மாதங்கள் இலவசம்.',
+    desc: '30 வயதுக்கு மேற்பட்ட மணமகள், மணமகன்களுக்கான முஸ்லிம் மேட்ரிமோனி. துணையின் வயது வரம்பை நீங்களே தேர்வு செய்யுங்கள்; அவர்களின் விருப்பத்துக்கும் நீங்கள் பொருந்தும் சுயவிவரங்கள் மட்டும். முதல் மாதம் இலவசம்.',
     h1: '30 வயதுக்கு மேற்பட்டோருக்கான முஸ்லிம் மேட்ரிமோனி',
     lede: 'படிப்பு, வேலை, குடும்பப் பொறுப்புகளால் பலர் 30-க்குப் பின் திருமணம் செய்கிறார்கள். ENikah-வில் உங்கள் வயதுக்கு ஏற்ற ஒருவரைத் தேடுபவர்களையே சந்திப்பீர்கள்.',
     body: [
@@ -490,7 +490,7 @@ const ANSWERS = [
   simple('/muslim-matrimony-above-40', {
     short: 'Matrimony above 40',
     title: 'Muslim Matrimony Above 40: Remarriage & Late Marriage | ENikah',
-    desc: 'Muslim matrimony for brides and grooms aged 40 and above, including divorced and widowed. Verified profiles, two-way age matching, privacy until both accept. First 3 months free.',
+    desc: 'Muslim matrimony for brides and grooms aged 40 and above, including divorced and widowed. Verified profiles, two-way age matching, privacy until both accept. First month free.',
     h1: 'Muslim matrimony for 40 and above',
     lede: 'Companionship and a halal family life matter at every age. ENikah helps people over 40, including the divorced and widowed, find a verified match with dignity.',
     body: [
@@ -502,7 +502,7 @@ const ANSWERS = [
   }, {
     short: '40 வயதுக்கு மேல்',
     title: '40 வயதுக்கு மேற்பட்டோருக்கான முஸ்லிம் மேட்ரிமோனி: மறுமணம் | ENikah',
-    desc: 'விவாகரத்து ஆனவர்கள், துணையை இழந்தவர்கள் உட்பட 40 வயதுக்கு மேற்பட்ட மணமகள், மணமகன்களுக்கான முஸ்லிம் மேட்ரிமோனி. சரிபார்க்கப்பட்ட சுயவிவரங்கள், இரு தரப்பு வயதுப் பொருத்தம். முதல் 3 மாதங்கள் இலவசம்.',
+    desc: 'விவாகரத்து ஆனவர்கள், துணையை இழந்தவர்கள் உட்பட 40 வயதுக்கு மேற்பட்ட மணமகள், மணமகன்களுக்கான முஸ்லிம் மேட்ரிமோனி. சரிபார்க்கப்பட்ட சுயவிவரங்கள், இரு தரப்பு வயதுப் பொருத்தம். முதல் மாதம் இலவசம்.',
     h1: '40 வயதுக்கு மேற்பட்டோருக்கான முஸ்லிம் மேட்ரிமோனி',
     lede: 'எந்த வயதிலும் துணையும் ஹலாலான குடும்ப வாழ்வும் முக்கியம். விவாகரத்து ஆனவர்கள், துணையை இழந்தவர்கள் உட்பட 40 வயதுக்கு மேற்பட்டோர் கண்ணியத்துடன் சரிபார்க்கப்பட்ட வரனைக் கண்டறிய ENikah உதவுகிறது.',
     body: [

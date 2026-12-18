@@ -58,7 +58,7 @@ try {
   ok(r.loc === '/admin', 'admin number registers straight into the admin panel');
   const bride = await member('9111111111', P('Ayesha Begum', 'F', '22', 'Chennai', 'Sunni Hanafi', 'Never married', 'B.Sc', 'Teacher', '25', '32', 'same'));
   if (process.env.DBG) console.log(bride.created, bride.sg);
-  ok(bride.pid === 1001 && /free for 90 days/.test(bride.created.msg), 'bride registers free for 90 days (3 months), gets ENK1001');
+  ok(bride.pid === 1001 && /free for 30 days/.test(bride.created.msg), 'bride registers free for 30 days (first month), gets ENK1001');
   r = await new Browser().post('/login', { phone: '9111111111', password: 'wrong' });
   ok(r.status === 401, 'wrong password rejected');
   r = await new Browser().post('/login', { phone: '+91 91111 11111', password: 'secret12' });
@@ -219,7 +219,7 @@ try {
   console.log('UPI, follow-ups, QR, traffic');
   const pay = new Browser(); await pay.post('/login', { phone: '9222222222', password: 'secret12' });
   r = await pay.get('/renew');
-  ok(/<svg/.test(r.body) && /test@oksbi/.test(r.body) && /upi:\/\/pay\?pa=test%40oksbi&amp;pn=ENikah&amp;am=2000\.00/.test(r.body) && /Razorpay/.test(r.body), 'pay page shows UPI QR, UPI ID and Razorpay');
+  ok(/<svg/.test(r.body) && /test@oksbi/.test(r.body) && /upi:\/\/pay\?pa=test%40oksbi&amp;pn=ENikah&amp;am=499\.00/.test(r.body) && /Razorpay/.test(r.body), 'pay page shows UPI QR, UPI ID and Razorpay');
   r = await pay.post('/renew/upi', { utr: '123' });
   ok(/transaction ID/.test(r.msg), 'bad UTR rejected');
   const before2 = (await db.query('select exp from profiles where id=1003')).rows[0].exp;
@@ -293,7 +293,7 @@ try {
   await signup(ta, '9444444444');
   r = await ta.post('/profile/new', P('Fathima', 'F', '23', 'Chennai', 'Sunni Hanafi', 'Never married', 'B.Sc', 'Teacher', '', '', 'any'));
   r = await ta.get(r.loc + '?msg=' + encodeURIComponent(r.msg));
-  ok(/பதிவு செய்யப்பட்டது! 90 நாட்கள் இலவசம்/.test(r.body) && /ஸலாம், Fathima/.test(r.body) && /சரிபார்க்கப்படவில்லை/.test(r.body), 'dashboard and messages in Tamil');
+  ok(/பதிவு செய்யப்பட்டது! 30 நாட்கள் இலவசம்/.test(r.body) && /ஸலாம், Fathima/.test(r.body) && /சரிபார்க்கப்படவில்லை/.test(r.body), 'dashboard and messages in Tamil');
   r = await new Browser().req('/', { headers: { 'accept-language': 'ta-IN,ta;q=0.9' } });
   ok(r.status === 302 && r.loc === '/ta', 'Tamil phones get Tamil by default');
   console.log('Search engines');

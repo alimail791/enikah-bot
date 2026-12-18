@@ -67,7 +67,7 @@ function page(req, title, body, opts = {}) {
   // Google Tag Manager on every page except the admin panel (keeps owner visits out of analytics).
   const gtm = !req.path.startsWith('/admin');
   return `<!doctype html><html lang="${req.lang}"><head>${gtm ? `${GTM_ID ? `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');</script>` : ''}` : ''}${gtm && GA_ID ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');</script>` : ''}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(opts.fullTitle || title + ' · ENikah')}</title>
-<meta name="description" content="${esc(opts.desc || t('ENikah — verified Muslim matrimony for families. Free registration, first 3 months free.'))}">
+<meta name="description" content="${esc(opts.desc || t('ENikah — verified Muslim matrimony for families. Free registration, first month free.'))}">
 ${opts.head || '<meta name="robots" content="noindex">'}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b4d3c'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23f3dfa8' font-family='Georgia'%3EE%3C/text%3E%3C/svg%3E">
 ${req.lang === 'ta' ? '<link rel="preconnect" href="https://fonts.gstatic.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600&family=Noto+Serif+Tamil&display=swap" rel="stylesheet">' : ''}<style>${CSS}${SEO_CSS}</style></head>
 <body>${gtm && GTM_ID ? `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>` : ''}<header class="top"><a class="brand" href="${urlFor(req.lang, '/')}">ENikah</a><nav>${nav}${other}</nav></header><main>${m}${body}</main>
@@ -76,7 +76,7 @@ ${req.lang === 'ta' ? '<link rel="preconnect" href="https://fonts.gstatic.com"><
 const helpLine = t => HELP() ? `<p class="note">${t('Need help? WhatsApp us')}: <a href="https://wa.me/${HELP()}?text=${encodeURIComponent('ENikah help')}">+${HELP()}</a></p>` : '';
 // QR + share buttons for a registration link tagged with a source.
 const PARTNER_KINDS = ['Marriage broker', 'Marriage hall', 'Party hall', 'Masjid / Jamath', 'Shop / business', 'Other'];
-const shareText = (t, url, who) => (who ? t('{who} invites you to ENikah — verified Muslim matrimony. Register free, first 3 months free: {url}', { who, url }) : t('ENikah — verified Muslim matrimony. Register free, first 3 months free: {url}', { url }));
+const shareText = (t, url, who) => (who ? t('{who} invites you to ENikah — verified Muslim matrimony. Register free, first month free: {url}', { who, url }) : t('ENikah — verified Muslim matrimony. Register free, first month free: {url}', { url }));
 function shareBox(t, src, { who = '', print = '' } = {}) {
   const url = `${CFG.base}/register?src=${encodeURIComponent(src)}`, q = encodeURIComponent(src);
   return `<div class="share"><img class="qr" src="/qr.svg?src=${q}" width="220" height="220" alt="${esc(t('QR code to register on ENikah'))}">
@@ -96,8 +96,8 @@ function posterHtml(t, src, { who = '', kind = '', city = '' } = {}) {
   const url = `${CFG.base}/register?src=${encodeURIComponent(src)}`;
   return `<div class="poster"><div class="band"><b>ENikah</b><span>Verified Muslim matrimony · சரிபார்க்கப்பட்ட முஸ்லிம் திருமண சேவை</span></div>
     ${who ? `<p class="who">${esc(who)}</p><p class="kind">${esc([kind, city].filter(Boolean).join(' · '))}</p>` : ''}
-    <p class="big">Scan to register free — first 3 months free</p><img src="/qr.svg?src=${encodeURIComponent(src)}" alt="QR">
-    <p class="ta"><b>ஸ்கேன் செய்து இலவசமாகப் பதிவு செய்யுங்கள் — முதல் 3 மாதங்கள் இலவசம்</b></p>
+    <p class="big">Scan to register free — first month free</p><img src="/qr.svg?src=${encodeURIComponent(src)}" alt="QR">
+    <p class="ta"><b>ஸ்கேன் செய்து இலவசமாகப் பதிவு செய்யுங்கள் — முதல் மாதம் இலவசம்</b></p>
     <p class="note" style="margin:4px 16px">Every profile checked with ID & photo · Contacts shared only when both families accept<br>ஒவ்வொரு சுயவிவரமும் அடையாள ஆவணத்துடன் சரிபார்க்கப்படுகிறது</p>
     <p class="url">${esc(url)}</p></div>`;
 }
@@ -184,28 +184,28 @@ export function mount(app) {
   }
   both('/', (req, res) => { const t = req.t, S = seoHome(req); res.send(page(req, t('Verified Muslim matrimony'), `
     <section class="hero"><div><h1>${t('Verified Muslim matrimony for families')}</h1>
-      <p>${t('Register free with your first 3 months free. Every profile is checked with ID and photo. You see only active, verified profiles that fit your choice — and theirs. Contacts are shared only when both sides accept.')}</p>
+      <p>${t('Register free with your first month free. Every profile is checked with ID and photo. You see only active, verified profiles that fit your choice — and theirs. Contacts are shared only when both sides accept.')}</p>
       <div class="acts"><a class="btn gold" href="${req.user ? '/home' : '/register'}">${t(req.user ? 'Go to my profile' : 'Register free')}</a>${req.user ? '' : `<a class="btn alt" href="/login">${t('Log in')}</a>`}</div></div>
       <div class="arch" role="img" aria-label="${esc(t('Arch with crescent'))}"></div></section>
-    <h2>${t('How it works')}</h2><ol class="steps"><li>${t('<b>Register</b> for yourself or a family member — free, first 3 months free.')}</li><li>${t('<b>Get verified:</b> upload an ID and a photo. Our admin checks them; the ID is deleted after checking.')}</li><li>${t('<b>Receive {n} matching profiles a month</b> — matched both ways on age, same city first.', { n: CFG.monthly })}</li><li>${t('<b>Send interest.</b> When both sides accept, contact details are shared. Please involve family / wali.')}</li></ol>
+    <h2>${t('How it works')}</h2><ol class="steps"><li>${t('<b>Register</b> for yourself or a family member — free, first month free.')}</li><li>${t('<b>Get verified:</b> upload an ID and a photo. Our admin checks them; the ID is deleted after checking.')}</li><li>${t('<b>Receive {n} matching profiles a month</b> — matched both ways on age, same city first.', { n: CFG.monthly })}</li><li>${t('<b>Send interest.</b> When both sides accept, contact details are shared. Please involve family / wali.')}</li></ol>
     <h2>${t('Share ENikah')}</h2><div class="box">${shareBox(t, 'home')}
       <p style="margin-top:14px"><b>${t('Run a marriage hall, broker office, party hall, masjid or shop?')}</b> ${t('Make a free poster with your own name and QR code. Families who register through it are counted for you.')}</p>
       <div class="acts"><a class="btn gold" href="/poster">${t('Make my poster')}</a></div></div>${SHARE_JS}
-    <h2>${t('Simple pricing')}</h2><div class="price"><div class="box"><b>${t('Free')}</b>${t('Registration + first 3 months')}</div><div class="box"><b>${rs(CFG.person)}</b>${t('per 30 days for brides and grooms')}</div><div class="box"><b>${rs(CFG.broker)}</b>${t('per 30 days for marriage brokers, up to {n} candidates', { n: CFG.cap })}</div></div>
+    <h2>${t('Simple pricing')}</h2><div class="price"><div class="box"><b>${t('Free')}</b>${t('Registration + first month')}</div><div class="box"><b>${rs(CFG.person)}</b>${t('per 30 days for brides and grooms')}</div><div class="box"><b>${rs(CFG.broker)}</b>${t('per 30 days for marriage brokers, up to {n} candidates', { n: CFG.cap })}</div></div>
     <p class="note">${t('Profiles that are not renewed are hidden immediately and come back as soon as the plan is renewed.')}</p>${S.extra}`, { path: '/', fullTitle: S.title, desc: S.desc, head: S.head })); });
 
   both('/privacy', (req, res) => { const t = req.t; res.send(page(req, t('Privacy'), `<h1>${t('Privacy')}</h1><div class="box">
     <p>${t('We collect your mobile number, email, and the profile details you enter. ID proof is used only to verify you and is deleted after the admin decision; we keep only a "verified" mark and your profile photo.')}</p>
     <p>${t('Other members see your profile without your name, phone or photo. These are shared only with a member whose interest you accept (or who accepts yours).')}</p>
     <p>${t('You can delete your account and all your data at any time from Account → Delete account. Payments are made by UPI or through Razorpay; we do not store card or bank details.')}</p>
-    <p>${t('Contact: {email}', { email: esc(CONTACT()) })}</p></div>`, { path: '/privacy', head: headTags(req, { path: '/privacy', title: t('Privacy') + ' · ENikah', desc: t('ENikah — verified Muslim matrimony for families. Free registration, first 3 months free.') }) })); });
+    <p>${t('Contact: {email}', { email: esc(CONTACT()) })}</p></div>`, { path: '/privacy', head: headTags(req, { path: '/privacy', title: t('Privacy') + ' · ENikah', desc: t('ENikah — verified Muslim matrimony for families. Free registration, first month free.') }) })); });
   both('/terms', (req, res) => { const t = req.t; res.send(page(req, t('Terms'), `<h1>${t('Terms')}</h1><div class="box">
     <p>${t("ENikah is for adults seeking marriage only (brides 18+, grooms 21+). Profiles must be genuine and entered with the person's consent. Fake, misleading or abusive profiles are blocked without refund.")}</p>
     <p>${t('Plans run for 30 days and are renewed manually. Profiles without an active plan are hidden. Fees are non-refundable once matches have been shown.')}</p>
-    <p>${t("ENikah verifies identity documents but does not guarantee anyone's statements. Families should make their own enquiries before any commitment.")}</p></div>`, { path: '/terms', head: headTags(req, { path: '/terms', title: t('Terms') + ' · ENikah', desc: t('ENikah — verified Muslim matrimony for families. Free registration, first 3 months free.') }) })); });
+    <p>${t("ENikah verifies identity documents but does not guarantee anyone's statements. Families should make their own enquiries before any commitment.")}</p></div>`, { path: '/terms', head: headTags(req, { path: '/terms', title: t('Terms') + ' · ENikah', desc: t('ENikah — verified Muslim matrimony for families. Free registration, first month free.') }) })); });
 
   // ---------- accounts ----------
-  const regForm = (req, e, b = {}) => { const t = req.t; return page(req, t('Register'), `<h1>${t('Register free')}</h1><p class="note">${t("First 3 months free. Use your own number or a family member's.")}</p>${errBox(t, e)}
+  const regForm = (req, e, b = {}) => { const t = req.t; return page(req, t('Register'), `<h1>${t('Register free')}</h1><p class="note">${t("First month free. Use your own number or a family member's.")}</p>${errBox(t, e)}
     <form class="fl box" method="post" action="/register">
       <label>${t('Mobile number')}<input name="phone" inputmode="tel" autocomplete="tel" value="${esc(b.phone)}" placeholder="${esc(t('10-digit mobile'))}" required></label>
       <label>${t('Password')} <small>${t('At least 6 characters')}</small><input name="password" type="password" autocomplete="new-password" required minlength="6"></label>
@@ -340,7 +340,7 @@ export function mount(app) {
   });
 
   // ---------- person ----------
-  app.get('/profile/new', need(null), (req, res) => { const t = req.t; res.send(page(req, t('Create profile'), `<h1>${t('Create the profile')}</h1><p class="note">${t('For yourself or a family member. Free, with the first 3 months free.')}</p>${profileForm(t, {}, { submit: 'Create profile', action: '/profile/new' })}
+  app.get('/profile/new', need(null), (req, res) => { const t = req.t; res.send(page(req, t('Create profile'), `<h1>${t('Create the profile')}</h1><p class="note">${t('For yourself or a family member. Free, with the first month free.')}</p>${profileForm(t, {}, { submit: 'Create profile', action: '/profile/new' })}
     <p class="note">${t('Are you a marriage broker?')} <a href="/broker/setup">${t('Set up a broker account instead')}</a></p>`)); });
   app.post('/profile/new', need(null), h(async (req, res) => {
     const t = req.t, v = C.validateProfile(req.body);
@@ -698,9 +698,9 @@ export function mount(app) {
   app.get('/admin/qr', need('admin'), h(async (req, res) => {
     const t = req.t, src = cleanSrc(req.query.src) || 'qr', svg = await QRCode.toString(regUrl(src), { type: 'svg', margin: 2, width: 420, color: { dark: '#0b4d3c', light: '#ffffff' } });
     res.send(page(req, t('Registration QR'), `<style>@media print{header.top,footer,.noprint{display:none}main{padding:0}}</style>
-      <div style="text-align:center;max-width:520px;margin:0 auto"><h1>ENikah</h1><p style="font-size:20px"><b>${t('Scan to register free')}</b><br>${t('Verified Muslim matrimony · First 3 months free')}</p>
+      <div style="text-align:center;max-width:520px;margin:0 auto"><h1>ENikah</h1><p style="font-size:20px"><b>${t('Scan to register free')}</b><br>${t('Verified Muslim matrimony · First month free')}</p>
       <div style="background:#fff;border-radius:16px;padding:12px;display:inline-block">${svg}</div>
-      <p style="font-size:19px"><b>ஸ்கேன் செய்து இலவசமாகப் பதிவு செய்யுங்கள்</b><br>சரிபார்க்கப்பட்ட முஸ்லிம் திருமண சேவை · முதல் 3 மாதங்கள் இலவசம்</p><p>${esc(regUrl(src))}</p>
+      <p style="font-size:19px"><b>ஸ்கேன் செய்து இலவசமாகப் பதிவு செய்யுங்கள்</b><br>சரிபார்க்கப்பட்ட முஸ்லிம் திருமண சேவை · முதல் மாதம் இலவசம்</p><p>${esc(regUrl(src))}</p>
       <div class="acts noprint" style="justify-content:center"><button onclick="window.print()">${t('Print')}</button><a class="btn alt" href="/qr.svg?src=${encodeURIComponent(src)}" download="enikah-register-${esc(src)}.svg">${t('Download QR image')}</a><a class="btn alt" href="/admin#qr">${t('Back')}</a></div>
       <p class="note noprint">${t('Sign-ups from this code are counted under "{src}" in Traffic.', { src: esc(src) })}</p></div>`));
   }));
