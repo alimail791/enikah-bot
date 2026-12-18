@@ -153,6 +153,15 @@ try {
   ok(Math.round((after - before) / 864e5) === 30, 'payment adds 30 days to the current end date');
   await bride.get(new URL(r.loc, B).pathname);
   ok(+(await db.query('select exp from profiles where id=1001')).rows[0].exp === +after, 'the same payment cannot be applied twice');
+  r = await bride.post('/renew', { plan: 'person3' });
+  await bride.get(new URL(r.loc, B).pathname);
+  const after3 = (await db.query('select exp from profiles where id=1001')).rows[0].exp;
+  ok(Math.round((after3 - after) / 864e5) === 90, '3-month pack adds 90 days');
+  ok((await db.query(`select amount from payments where kind='person3' order by id desc limit 1`)).rows[0].amount == 1199, '3-month pack costs ₹1,199');
+  r = await bride.post('/renew', { plan: 'featured' });
+  await bride.get(new URL(r.loc, B).pathname);
+  ok((await db.query('select featured_until > now() + interval \'29 days\' as f from profiles where id=1001')).rows[0].f, 'featured profile for 30 days');
+  ok(+(await db.query('select exp from profiles where id=1001')).rows[0].exp === +after3, 'featured does not change the plan end date');
   r = await bride.post('/matches/1001', {});
   ok(/2 new verified matches/.test(r.msg), 'new month gives new matches');
 

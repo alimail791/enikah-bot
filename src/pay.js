@@ -19,7 +19,7 @@ export async function createLink(phone, kind, amount) {
     headers: { Authorization: auth(), 'Content-Type': 'application/json' },
     body: JSON.stringify({
       amount: amount * 100, currency: 'INR',
-      description: `ENikah ${kind === 'broker' ? 'broker' : 'member'} plan - 30 days`,
+      description: kind === 'person3' ? 'ENikah member plan - 90 days' : kind === 'featured' ? 'ENikah featured profile - 30 days' : `ENikah ${kind === 'broker' ? 'broker' : 'member'} plan - 30 days`,
       reference_id: 'ENK-PAY-' + row.id,
       customer: { contact: '+' + phone },
       notify: { sms: false, email: false }, reminder_enable: false,

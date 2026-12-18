@@ -191,7 +191,7 @@ export function mount(app) {
     <h2>${t('Share ENikah')}</h2><div class="box">${shareBox(t, 'home')}
       <p style="margin-top:14px"><b>${t('Run a marriage hall, broker office, party hall, masjid or shop?')}</b> ${t('Make a free poster with your own name and QR code. Families who register through it are counted for you.')}</p>
       <div class="acts"><a class="btn gold" href="/poster">${t('Make my poster')}</a></div></div>${SHARE_JS}
-    <h2>${t('Simple pricing')}</h2><div class="price"><div class="box"><b>${t('Free')}</b>${t('Registration + first month')}</div><div class="box"><b>${rs(CFG.person)}</b>${t('per 30 days for brides and grooms')}</div><div class="box"><b>${rs(CFG.broker)}</b>${t('per 30 days for marriage brokers, up to {n} candidates', { n: CFG.cap })}</div></div>
+    <h2>${t('Simple pricing')}</h2><div class="price"><div class="box"><b>${t('Free')}</b>${t('Registration + first month')}</div><div class="box"><b>${rs(CFG.person)}</b>${t('per 30 days for brides and grooms')}<br><small>${t('or {price} for 3 months', { price: rs(CFG.person3) })}</small></div><div class="box"><b>${rs(CFG.broker)}</b>${t('per 30 days for marriage brokers, up to {n} candidates', { n: CFG.cap })}</div></div>
     <p class="note">${t('Profiles that are not renewed are hidden immediately and come back as soon as the plan is renewed.')}</p>${S.extra}`, { path: '/', fullTitle: S.title, desc: S.desc, head: S.head })); });
 
   both('/privacy', (req, res) => { const t = req.t; res.send(page(req, t('Privacy'), `<h1>${t('Privacy')}</h1><div class="box">
@@ -500,7 +500,10 @@ export function mount(app) {
         <div style="max-width:240px;background:#fff;padding:8px;border-radius:12px">${qr}</div>
         <p>${t('UPI ID')}: <b>${esc(UPI())}</b></p><div class="acts"><a class="btn" href="${esc(upiUrl)}">${t('Open UPI app')}</a></div>
         <form class="fl" method="post" action="/renew/upi" style="margin-top:16px"><label>${t('After paying, enter the UPI transaction ID (UTR)')} <small>${t('12-digit number shown in your UPI app after payment')}</small><input name="utr" inputmode="numeric" required maxlength="22"></label><button>${t('Submit payment details')}</button></form></div>` : ''}
-      <div class="box"><h2 style="margin-top:0">${t(UPI() ? 'Or pay online with Razorpay' : 'Pay online with Razorpay')}</h2><p class="note">${t('Card, net banking, wallets or UPI. Your plan is extended automatically.')}</p><form method="post" action="/renew"><button class="gold">${t('Pay {price} with Razorpay', { price: rs(amt) })}</button></form></div>${helpLine(t)}`));
+      <div class="box"><h2 style="margin-top:0">${t(UPI() ? 'Or pay online with Razorpay' : 'Pay online with Razorpay')}</h2><p class="note">${t('Card, net banking, wallets or UPI. Your plan is extended automatically.')}</p><form method="post" action="/renew"><button class="gold">${t('Pay {price} with Razorpay', { price: rs(amt) })}</button></form></div>
+      ${u.type === 'broker' ? '' : `<div class="box"><h2 style="margin-top:0">${t('More options')}</h2>
+        <form method="post" action="/renew" class="acts"><input type="hidden" name="plan" value="person3"><button>${t('3 months for {price}', { price: rs(CFG.person3) })}</button></form>
+        <form method="post" action="/renew" class="acts" style="margin-top:8px"><input type="hidden" name="plan" value="featured"><button class="alt">${t('Featured profile: shown first in matches for 30 days, {price}', { price: rs(CFG.featured) })}</button></form></div>`}${helpLine(t)}`));
   }));
   app.post('/renew/upi', need('person', 'broker'), h(async (req, res) => {
     if (!UPI()) return go(res, '/renew');
@@ -509,8 +512,9 @@ export function mount(app) {
     go(res, '/renew', e || 'Thank you. The admin will confirm your UPI payment soon and your plan will be extended.');
   }));
   app.post('/renew', need('person', 'broker'), h(async (req, res) => {
-    const amt = req.user.type === 'broker' ? CFG.broker : CFG.person;
-    try { res.redirect(303, await createLink(req.user.phone, req.user.type, amt)); }
+    const pl = req.user.type === 'person' && ['person3', 'featured'].includes(req.body.plan) ? req.body.plan : req.user.type;
+    const amt = pl === 'broker' ? CFG.broker : pl === 'person3' ? CFG.person3 : pl === 'featured' ? CFG.featured : CFG.person;
+    try { res.redirect(303, await createLink(req.user.phone, pl, amt)); }
     catch (e) { console.error(e); go(res, '/renew', 'Sorry, the payment page could not be opened. Please try again in a few minutes.'); }
   }));
   app.get('/paid', h(async (req, res) => {

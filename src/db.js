@@ -68,6 +68,7 @@ alter table users add column if not exists source text;
 alter table users add column if not exists lang text;
 alter table payments add column if not exists method text default 'razorpay';
 alter table payments add column if not exists utr text;
+alter table profiles add column if not exists featured_until timestamptz;
 
 create table if not exists visits(
   id serial primary key, vid text, source text, landing text, device text, created timestamptz default now());

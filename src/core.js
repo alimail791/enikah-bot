@@ -254,7 +254,7 @@ export async function allocate(p) {
       and not exists(select 1 from seen s where s.pid=$2 and s.sid=v.id)
       and ($3::int is null or v.age between $3 and $4)
       and (v.pa_min is null or $5 between v.pa_min and v.pa_max)
-    order by (lower(v.city)=lower($6)) desc, abs(v.age-$5), v.id limit $7`,
+    order by coalesce((select f.featured_until > now() from profiles f where f.id = v.id), false) desc, (lower(v.city)=lower($6)) desc, abs(v.age-$5), v.id limit $7`,
     [p.g, p.id, p.pa_min, p.pa_max, p.age, p.city, CFG.monthly - used]);
   if (!pool.length) return { msg: 'No new verified profiles match both sides\' choices right now. Please check again in a few days as new members join.' };
   for (const v of pool) await q('insert into seen(pid,sid,period) values($1,$2,$3) on conflict do nothing', [p.id, v.id, p.till]);
@@ -304,7 +304,14 @@ export async function onPaid(pay) {
   const u = await user(pay.phone);
   if (!u) return;
   let exp;
+  if (pay.kind === 'featured') { // shown first in other members' matches for 30 days
+    const f = (await one(`update profiles set featured_until=date_trunc('second', greatest(now(), coalesce(featured_until, now())) + interval '30 days') where id=$1 returning featured_until`, [u.pid])).featured_until;
+    await notify(pay.phone, `Payment received: ${rs(pay.amount)}. Your profile is shown first in matches till ${D(f)}.`, '/home');
+    await notifyAdmins(`Featured profile ${rs(pay.amount)} from ${u.name || plus(pay.phone)}.`);
+    return;
+  }
   if (pay.kind === 'broker') exp = (await one(`update users set exp=${EXP(30)},rem3=null,rem0=null where phone=$1 returning exp`, [pay.phone])).exp;
+  else if (pay.kind === 'person3') exp = (await one(`update profiles set exp=${EXP(90)},rem3=null,rem0=null where id=$1 returning exp`, [u.pid])).exp;
   else exp = (await one(`update profiles set exp=${EXP(30)},rem3=null,rem0=null where id=$1 returning exp`, [u.pid])).exp;
   await notify(pay.phone, `Payment received: ${rs(pay.amount)}. Your plan is active till ${D(exp)}.${pay.kind === 'broker' ? ' All your candidates are visible again.' : ` You get ${CFG.monthly} new matching profiles this month.`}`, '/home', ['enikah_paid', [rs(pay.amount), D(exp)]]);
   await notifyAdmins(`Payment ${rs(pay.amount)} received from ${u.name || plus(pay.phone)} (${pay.kind}).`);
